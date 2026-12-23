@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NextPlay Studios</title>
+<meta name="claude:search" content="Website for NextPlay Studios, an independent studio making browser and Android games. Visitors can explore City Rider – Jaipur City, upcoming games, studio features and contact details. Dark neon gaming theme with blue and purple accents.">
+<meta name="description" content="NextPlay Studios is an independent game development studio making browser and Android games.">
+<meta name="theme-color" content="#05060f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='9' fill='%230b1030'/><path d='M11 9l20 11-20 11 5-11z' fill='%238b7bff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="header" id="header">
+  <div class="wrap bar">
+    <a class="logo" href="#home" aria-label="NextPlay Studios home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f9bff"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><path d="M20 1l17 9.5v19L20 39 3 29.500v-19z" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M14 11l16 9-16 9 4-9z" fill="url(#lg)"/></svg>
+      <span>NextPlay <em>Studios</em></span>
+    </a>
+    <button class="burger" id="burger" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#games">Our Games</a>
+      <a href="#about">About Us</a>
+      <a href="#features">Features</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="home">
+    <canvas id="world" aria-hidden="true"></canvas>
+    <div class="wrap hero-inner">
+      <p class="tag">Independent game studio · Browser &amp; Android</p>
+      <h1>We Create Worlds. <span>You Play the Adventure.</span></h1>
+      <p class="lead">NextPlay Studios builds original games you can jump into quickly, in your browser or on your Android phone.</p>
+      <div class="actions">
+        <a class="btn primary" href="#games">Explore Games</a>
+        <a class="btn ghost" href="#about">About the studio</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="games">
+    <div class="wrap">
+      <h2>Our Games</h2>
+      <p class="sub">Our first ride starts in Jaipur. More worlds are on the way.</p>
+
+      <article class="feature-game reveal">
+        <figure class="art">
+          <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder art: a scooter riding through a night city with arched pink buildings">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f2e"/><stop offset="1" stop-color="#4b1d77"/></linearGradient>
+              <pattern id="win" width="34" height="46" patternUnits="userSpaceOnUse"><path d="M9 34V18q8-13 16 0v16z" fill="#ffc977" opacity=".85"/></pattern>
+            </defs>
+            <rect width="640" height="420" fill="url(#sky)"/>
+            <circle cx="500" cy="85" r="42" fill="#ffd9f2" opacity=".9"/>
+            <g fill="#b8437f"><path d="M30 290V170h40v-30q20-30 40 0v-25q25-42 50 0v25q20-30 40 0v30h40v120z"/><path d="M400 290V190h35v-28q22-32 44 0v28h30v-45q25-38 50 0v145z"/></g>
+            <g fill="url(#win)"><rect x="40" y="180" width="190" height="96"/><rect x="408" y="196" width="145" height="80"/></g>
+            <rect y="290" width="640" height="130" fill="#0b0d1c"/>
+            <path d="M0 292h640" stroke="#2f9bff" stroke-width="4"/>
+            <path class="lane" d="M0 368h640" stroke="#c9b6ff" stroke-width="6" stroke-dasharray="44 36"/>
+            <g class="scooter">
+              <path d="M392 326l150-24v52z" fill="#fff2b0" opacity=".18"/>
+              <path d="M247 338q5-42 48-40h35l18 30h18l10-58h16l-10 70q-8 18-28 14h-84z" fill="#2f9bff"/>
+              <path d="M283 296l14-55q18-16 32 3l26 30h22" fill="none" stroke="#e9ecff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M299 290h38l6 40" fill="none" stroke="#a855f7" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="325" cy="219" r="22" fill="#a855f7"/><path d="M327 214h20v13h-18z" fill="#bfe4ff"/>
+              <g fill="#05060f" stroke="#c9b6ff" stroke-width="7"><circle cx="265" cy="348" r="24"/><circle cx="385" cy="348" r="24"/></g>
+            </g>
+          </svg>
+          <figcaption>Placeholder art</figcaption>
+        </figure>
+        <div class="info">
+          <span class="status">In development</span>
+          <h3>City Rider <span>– Jaipur City</span></h3>
+          <p>A 3D scooter taxi game set in the Pink City. Pick up passengers, weave through the streets and get them where they need to go.</p>
+          <ul class="chips"><li>3D</li><li>Scooter taxi</li><li>Windows laptop</li><li>Android</li></ul>
+          <button class="btn primary" id="playBtn" type="button">Play Now</button>
+        </div>
+      </article>
+
+      <div class="soon-grid">
+        <article class="soon reveal"><span class="q" aria-hidden="true">02</span><h3>Coming Soon</h3><p>A new original game is waiting for its turn in the workshop.</p></article>
+        <article class="soon reveal"><span class="q" aria-hidden="true">03</span><h3>Coming Soon</h3><p>Another world to explore. Details will be shared when it is ready.</p></article>
+        <article class="soon reveal"><span class="q" aria-hidden="true">04</span><h3>Coming Soon</h3><p>A future adventure for browser and Android players.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="about">
+    <div class="wrap about">
+      <div class="reveal">
+        <h2>About Us</h2>
+        <p class="big">NextPlay Studios is an independent game development studio.</p>
+        <p>We make browser games and Android games, and we choose our own ideas. That freedom lets us try new things and shape each game around how it feels to play.</p>
+      </div>
+      <ul class="pillars">
+        <li class="reveal"><h3>Creativity</h3><p>Original settings, characters and ideas, built from scratch.</p></li>
+        <li class="reveal"><h3>Innovation</h3><p>We experiment with new mechanics and keep what makes play better.</p></li>
+        <li class="reveal"><h3>Immersion</h3><p>Worlds with atmosphere and detail that pull you into the adventure.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <h2>Features</h2>
+      <p class="sub">What we are building NextPlay around.</p>
+      <div class="features">
+        <article class="card reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.500h.01M10 6.500h.01"/></svg><h3>Browser gaming</h3><p>Open a page and start playing, with nothing extra to install.</p></article>
+        <article class="card reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.500"/><path d="M11 18.500h2"/></svg><h3>Android gaming</h3><p>Games designed with touch controls and phone screens in mind.</p></article>
+        <article class="card reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.600 5.800 6.400.600-4.800 4.200 1.400 6.200L12 16.600l-5.600 3.200 1.400-6.200L3 9.400l6.400-.600z"/></svg><h3>Original game experiences</h3><p>Our own concepts and art, with places and stories that feel fresh.</p></article>
+        <article class="card reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L4 8M4 3v5h5M4 13a8 8 0 0 0 14 5l2-2M20 21v-5h-5"/></svg><h3>Regular new game releases</h3><p>Our goal is a steady line-up of new games to discover.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="contact">
+    <div class="wrap contact">
+      <div>
+        <h2>Contact</h2>
+        <p>Have feedback, an idea or a collaboration in mind? Write your message here.</p>
+        <p class="note" id="contactNote">Our direct contact details will be added soon. For now you can write your message and copy it.</p>
+      </div>
+      <form id="contactForm" novalidate>
+        <label for="name">Your name</label>
+        <input id="name" name="name" autocomplete="name" required>
+        <label for="topic">Topic</label>
+        <select id="topic" name="topic"><option>Game feedback</option><option>Collaboration</option><option>Press</option><option>Something else</option></select>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+        <button class="btn primary" id="sendBtn" type="submit">Copy message</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© <span id="year">2026</span> NextPlay Studios</p>
+    <a href="#home">Back to top</a>
+  </div>
+</footer>
+
+<dialog id="playDialog" aria-labelledby="dialogTitle">
+  <h3 id="dialogTitle">City Rider is not playable yet</h3>
+  <p>The game is still in development. This button will start it once it is ready.</p>
+  <form method="dialog"><button class="btn primary">Got it</button></form>
+</dialog>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
