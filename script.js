@@ -39,37 +39,39 @@ $("playBtn").addEventListener("click", () => {
   else $("playDialog").showModal();
 });
 
-/* Contact form */
-if (CONFIG.contactEmail) {
-  $("sendBtn").textContent = "Open in email app";
-  $("contactNote").textContent = "Email us at " + CONFIG.contactEmail;
+/* Community feedback form (Supabase REST API) */
+const feedbackList = $("feedbackList");
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
-$("contactForm").addEventListener("submit", async e => {
-  e.preventDefault();
-  const fields = [$("name"), $("message")];
-  fields.forEach(f => f.setAttribute("aria-invalid", !f.value.trim()));
-  const empty = fields.find(f => !f.value.trim());
-  const status = $("formStatus");
-  if (empty) {
-    status.textContent = "Please enter your name and a message.";
-    empty.focus();
-    return;
-  }
-  const subject = "NextPlay Studios: " + $("topic").value;
-  const body = $("message").value.trim() + "\n\nFrom: " + $("name").value.trim();
-  if (CONFIG.contactEmail) {
-    location.href = `mailto:${CONFIG.contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    status.textContent = "Press send in your email app to finish.";
+async function loadFeedback() {
+  if (!CONFIG.supabaseUrl || !CONFIG.supabaseAnonKey) {
+    feedbackList.innerHTML = '<p class="feedback-empty">Feedback service is being set up. Please check back soon.</p>';
     return;
   }
   try {
-    await navigator.clipboard.writeText(subject + "\n\n" + body);
-    status.textContent = "Message copied. It has not been sent.";
-  } catch {
-    $("message").select();
-    status.textContent = "Copying was blocked. Your message is selected, so copy it manually.";
-  }
+    const url = CONFIG.supabaseUrl.replace(/\/$/, "") + "/rest/v1/feedback?select=id,name,topic,message,created_at&order=created_at.desc&limit=50";
+    const response = await fetch(url, {headers:{apikey:CONFIG.supabaseAnonKey}});
+    if (!response.ok) throw new Error("Could not load feedback");
+    const rows = await response.json();
+    feedbackList.innerHTML = rows.length ? rows.map(item => '<article class="feedback-item"><div class="feedback-meta"><strong>'+escapeHTML(item.name)+'</strong><span>'+escapeHTML(item.topic)+'</span></div><p>'+escapeHTML(item.message)+'</p><small>'+new Date(item.created_at).toLocaleDateString()+'</small></article>').join("") : '<p class="feedback-empty">No feedback yet. Be the first to share your thoughts!</p>';
+  } catch (error) { feedbackList.innerHTML = '<p class="feedback-empty">Feedback could not be loaded right now.</p>'; }
+}
+$("contactForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name=$("name").value.trim(), topic=$("topic").value, message=$("message").value.trim(), status=$("formStatus");
+  const empty=!name?$("name"):!message?$("message"):null;
+  if(empty){status.textContent="Please enter your name and message.";empty.focus();return;}
+  if(!CONFIG.supabaseUrl||!CONFIG.supabaseAnonKey){status.textContent="Feedback service is not connected yet.";return;}
+  const button=$("sendBtn");button.disabled=true;button.textContent="Sending…";
+  try {
+    const response=await fetch(CONFIG.supabaseUrl.replace(/\/$/,"")+"/rest/v1/feedback",{method:"POST",headers:{apikey:CONFIG.supabaseAnonKey,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({name,topic,message})});
+    if(!response.ok) throw new Error("Feedback submission failed");
+    $("contactForm").reset();status.textContent="Thank you! Your feedback has been submitted.";await loadFeedback();
+  } catch(error){status.textContent="Could not send feedback. Please try again.";}
+  finally{button.disabled=false;button.textContent="Send Feedback";}
 });
+loadFeedback();
 
 /* Hero background: a neon road grid running to the horizon */
 const canvas = $("world"), ctx = canvas.getContext("2d");

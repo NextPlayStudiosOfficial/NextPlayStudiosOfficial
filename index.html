@@ -142,7 +142,7 @@
       <div>
         <h2>Contact</h2>
         <p>Have feedback, an idea or a collaboration in mind? Write your message here.</p>
-        <p class="note" id="contactNote">Our direct contact details will be added soon. For now you can write your message and copy it.</p>
+        <p class="note" id="contactNote">Share your thoughts about our games. Your feedback will appear below after submission.</p>
       </div>
       <form id="contactForm" novalidate>
         <label for="name">Your name</label>
@@ -151,8 +151,9 @@
         <select id="topic" name="topic"><option>Game feedback</option><option>Collaboration</option><option>Press</option><option>Something else</option></select>
         <label for="message">Message</label>
         <textarea id="message" name="message" rows="5" required></textarea>
-        <button class="btn primary" id="sendBtn" type="submit">Copy message</button>
+        <button class="btn primary" id="sendBtn" type="submit">Send Feedback</button>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        <div class="feedback-wall" aria-live="polite"><h3>Community Feedback</h3><div id="feedbackList"><p class="feedback-empty">Loading feedback…</p></div></div>
       </form>
     </div>
   </section>
