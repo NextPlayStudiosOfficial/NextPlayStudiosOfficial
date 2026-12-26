@@ -51,7 +51,7 @@ async function loadFeedback() {
   }
   try {
     const url = CONFIG.supabaseUrl.replace(/\/$/, "") + "/rest/v1/feedback?select=id,name,topic,message,created_at&order=created_at.desc&limit=50";
-    const response = await fetch(url, {headers:{apikey:CONFIG.supabaseAnonKey,Authorization:"Bearer "+CONFIG.supabaseAnonKey}});
+    const response = await fetch(url, {headers:{apikey:CONFIG.supabaseAnonKey}});
     if (!response.ok) throw new Error("Could not load feedback");
     const rows = await response.json();
     feedbackList.innerHTML = rows.length ? rows.map(item => '<article class="feedback-item"><div class="feedback-meta"><strong>'+escapeHTML(item.name)+'</strong><span>'+escapeHTML(item.topic)+'</span></div><p>'+escapeHTML(item.message)+'</p><small>'+new Date(item.created_at).toLocaleDateString()+'</small></article>').join("") : '<p class="feedback-empty">No feedback yet. Be the first to share your thoughts!</p>';
@@ -65,7 +65,7 @@ $("contactForm").addEventListener("submit", async e => {
   if(!CONFIG.supabaseUrl||!CONFIG.supabaseAnonKey){status.textContent="Feedback service is not connected yet.";return;}
   const button=$("sendBtn");button.disabled=true;button.textContent="Sending…";
   try {
-    const response=await fetch(CONFIG.supabaseUrl.replace(/\/$/,"")+"/rest/v1/feedback",{method:"POST",headers:{apikey:CONFIG.supabaseAnonKey,Authorization:"Bearer "+CONFIG.supabaseAnonKey,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({name,topic,message})});
+    const response=await fetch(CONFIG.supabaseUrl.replace(/\/$/,"")+"/rest/v1/feedback",{method:"POST",headers:{apikey:CONFIG.supabaseAnonKey,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({name,topic,message})});
     if(!response.ok) throw new Error("Feedback submission failed");
     $("contactForm").reset();status.textContent="Thank you! Your feedback has been submitted.";await loadFeedback();
   } catch(error){status.textContent="Could not send feedback. Please try again.";}
