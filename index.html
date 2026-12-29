@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>NextPlay Studios Official | CITY RIDER</title>
-<meta name="description" content="Welcome to NextPlay Studios Official. Explore and play CITY RIDER, created by Rahul.">
+  <title>NextPlay Studios | Apps &amp; Games</title>
+<meta name="description" content="Welcome to NextPlay Studios Official. Explore apps and games made by NextPlay Studios.">
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-R13CZNECLR"></script>
 <script>
@@ -40,7 +40,7 @@
     <button class="burger" id="burger" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#home">Home</a>
-      <a href="#games">Our Games</a>
+      <a href="#games">Apps</a>
       <a href="#about">About Us</a>
       <a href="#features">Features</a>
       <a href="#contact">Contact</a>
@@ -56,52 +56,64 @@
       <h1>We Create Worlds. <span>You Play the Adventure.</span></h1>
       <p class="lead">NextPlay Studios builds original games you can jump into quickly, in your browser or on your Android phone.</p>
       <div class="actions">
-        <a class="btn primary" href="#games">Explore Games</a>
+        <a class="btn primary" href="#games">Explore Apps</a>
         <a class="btn ghost" href="#about">About the studio</a>
       </div>
     </div>
   </section>
 
-  <section class="section" id="games">
+  <section class="section app-store" id="games">
     <div class="wrap">
-      <h2>Our Games</h2>
-      <p class="sub">Our first ride starts in Jaipur. More worlds are on the way.</p>
-
-      <!-- NextPlay Studios - Play Store Style App List -->
-      <div style="max-width:500px; margin:20px auto; padding:0 16px; font-family:system-ui,-apple-system,sans-serif;">
-
-        <!-- 1. City Rider -->
-        <div style="display:flex; align-items:center; justify-content:space-between; background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:12px 14px; margin-bottom:12px; box-shadow:0 2px 6px rgba(0,0,0,0.06);">
-          <div style="display:flex; align-items:center; gap:12px;">
-            <img src="icon-192.png" alt="City Rider" style="width:52px; height:52px; border-radius:12px; object-fit:cover;" />
-            <div>
-              <div style="font-size:16px; font-weight:700; color:#0f172a;">City Rider</div>
-              <div style="font-size:12px; color:#64748b;">Racing Game • NextPlay</div>
-            </div>
-          </div>
-          <a href="CityRider.html" style="background:#01875f; color:#ffffff; text-decoration:none; padding:8px 18px; border-radius:20px; font-size:13px; font-weight:700;">
-            Play
-          </a>
+      <div class="store-heading">
+        <div>
+          <p class="store-eyebrow">NEXTPLAY APP STORE</p>
+          <h2>Explore Apps</h2>
+          <p class="sub">Discover everything made by NextPlay Studios, all in one place.</p>
         </div>
-
-        <!-- 2. Help Nearby Hub -->
-        <div style="display:flex; align-items:center; justify-content:space-between; background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:12px 14px; margin-bottom:12px; box-shadow:0 2px 6px rgba(0,0,0,0.06);">
-          <div style="display:flex; align-items:center; gap:12px;">
-            <div style="width:52px; height:52px; border-radius:12px; background:#dcfce7; display:flex; align-items:center; justify-content:center; font-size:26px;">
-              🤝
-            </div>
-            <div>
-              <div style="font-size:16px; font-weight:700; color:#0f172a;">Help Nearby Hub</div>
-              <div style="font-size:12px; color:#64748b;">Donate &amp; Help • Free App</div>
-            </div>
-          </div>
-          <a href="help-nearby/" style="background:#01875f; color:#ffffff; text-decoration:none; padding:8px 18px; border-radius:20px; font-size:13px; font-weight:700;">
-            Install
-          </a>
-        </div>
-
       </div>
 
+      <div class="your-apps">
+        <div class="category-heading">
+          <div><h3>Your Apps</h3><p>Made by NextPlay Studios</p></div>
+          <span class="app-count">2 APPS</span>
+        </div>
+        <div class="your-app-grid">
+          <a class="your-app" href="CityRider.html">
+            <img src="icon-192.png" alt="City Rider app icon">
+            <span><strong>City Rider</strong><small>Racing Game</small></span>
+            <span class="app-action">Open</span>
+          </a>
+          <a class="your-app" href="help-nearby/">
+            <span class="app-emoji help-icon" aria-hidden="true">🤝</span>
+            <span><strong>Help Nearby Hub</strong><small>Donate &amp; Help</small></span>
+            <span class="app-action">Open</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="app-category">
+        <div class="category-heading">
+          <div><h3>Games</h3><p>Play and explore</p></div>
+          <span class="category-mark">01</span>
+        </div>
+        <a class="category-app" href="CityRider.html">
+          <img src="icon-192.png" alt="City Rider app icon">
+          <span class="category-app-info"><strong>City Rider</strong><small>Racing • Jaipur city adventure</small><small class="app-byline">By NextPlay Studios</small></span>
+          <span class="app-action">Play</span>
+        </a>
+      </div>
+
+      <div class="app-category">
+        <div class="category-heading">
+          <div><h3>Community &amp; Help</h3><p>Apps that bring people together</p></div>
+          <span class="category-mark">02</span>
+        </div>
+        <a class="category-app" href="help-nearby/">
+          <span class="app-emoji help-icon category-icon" aria-hidden="true">🤝</span>
+          <span class="category-app-info"><strong>Help Nearby Hub</strong><small>Donate, support and help your community</small><small class="app-byline">By NextPlay Studios</small></span>
+          <span class="app-action">Open</span>
+        </a>
+      </div>
     </div>
   </section>
 
