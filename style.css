@@ -179,3 +179,20 @@ dialog p{margin:12px 0 22px;color:var(--muted)}
 .catalog-group:first-child{margin-top:0}
 .catalog-title{font-size:clamp(2rem,7vw,3.2rem);font-weight:700;letter-spacing:.06em;margin:0 0 16px;color:#eef0ff}
 .apps-group{margin-top:48px}
+
+
+/* Compact app icons — restore the original City Rider icon size */
+.app-logo{
+  width:52px;
+  height:52px;
+  flex:0 0 52px;
+  border-radius:12px;
+}
+@media(max-width:520px){
+  .app-logo{
+    width:52px;
+    height:52px;
+    flex-basis:52px;
+    border-radius:12px;
+  }
+}
