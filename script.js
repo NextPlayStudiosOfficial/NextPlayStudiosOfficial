@@ -111,3 +111,31 @@ const hot = window.claude?.hot, ids = ["name", "topic", "message"];
 const restore = data => ids.forEach(id => { if (data?.[id]) $(id).value = data[id]; });
 hot?.snapshot?.(() => Object.fromEntries(ids.map(id => [id, $(id).value])));
 if (hot?.ready) hot.ready(restore); else restore(hot?.data);
+
+
+/* City Rider PWA install button */
+let cityRiderInstallPrompt = null;
+const cityRiderInstallButton = $("installCityRiderBtn");
+const cityRiderInstallNote = $("cityRiderInstallNote");
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./city-rider-sw.js").catch(() => {}));
+}
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  cityRiderInstallPrompt = event;
+});
+window.addEventListener("appinstalled", () => {
+  cityRiderInstallPrompt = null;
+  if (cityRiderInstallNote) cityRiderInstallNote.textContent = "City Rider is installed on your device.";
+});
+if (cityRiderInstallButton) {
+  cityRiderInstallButton.addEventListener("click", async () => {
+    if (!cityRiderInstallPrompt) {
+      cityRiderInstallNote.textContent = "Install option पाने के लिए Chrome में इस वेबसाइट को खोलें। अगर Install prompt न आए, तो Chrome menu में Add to Home screen देखें।";
+      return;
+    }
+    cityRiderInstallPrompt.prompt();
+    await cityRiderInstallPrompt.userChoice;
+    cityRiderInstallPrompt = null;
+  });
+}
