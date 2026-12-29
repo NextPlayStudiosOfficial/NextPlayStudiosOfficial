@@ -137,3 +137,38 @@ dialog p{margin:12px 0 22px;color:var(--muted)}
 .app-byline{margin-top:3px;color:#8e9bc7!important}
 @media(min-width:650px){.your-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.your-apps,.app-category{padding:26px}.category-app{max-width:620px}}
 @media(max-width:420px){.your-apps,.app-category{padding:16px}.your-app,.category-app{gap:10px;padding:10px}.your-app img,.category-app img,.app-emoji{width:46px;height:46px;flex-basis:46px}.app-action{padding:5px 10px;font-size:.8rem}}
+
+
+/* Simple Play Store-style app rows */
+.app-store{background:var(--bg)}
+.store-heading{margin-bottom:22px}
+.store-eyebrow{font:700 .78rem var(--head);letter-spacing:.15em;color:#9fd0ff;margin-bottom:8px}
+.store-heading .sub{margin:8px 0 0}
+.app-list{max-width:850px;margin:0 auto;border-top:1px solid var(--line)}
+.app-row{display:flex;align-items:center;gap:16px;padding:20px 4px;border-bottom:1px solid var(--line);min-width:0}
+.app-logo{width:76px;height:76px;flex:0 0 76px;object-fit:cover;border-radius:17px;background:#fff;box-shadow:0 3px 12px #0005}
+.app-details{flex:1;min-width:0}
+.app-details h3{font-size:1.2rem;margin-bottom:4px}
+.app-details p{font-size:.9rem;color:var(--muted);line-height:1.35}
+.app-developer{display:block;color:#8290bd;font-size:.78rem;margin-top:5px}
+.app-buttons{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.app-install,.app-play{display:inline-flex;align-items:center;justify-content:center;min-width:78px;padding:9px 15px;border-radius:8px;text-decoration:none;font:600 .9rem var(--head);cursor:pointer}
+.app-install{background:#01875f;color:#fff;border:1px solid #01875f}
+.app-play{background:transparent;color:#a9d2ff;border:1px solid #4569a6}
+.app-install:hover{background:#029b6d}
+.app-play:hover{background:#17264a}
+.app-install-note{max-width:850px;margin:10px auto 0;color:var(--muted);font-size:.84rem;min-height:1.4em}
+@media(max-width:520px){
+  .app-row{gap:11px;padding:17px 0}
+  .app-logo{width:60px;height:60px;flex-basis:60px;border-radius:14px}
+  .app-details h3{font-size:1rem}
+  .app-details p{font-size:.78rem}
+  .app-developer{font-size:.72rem}
+  .app-buttons{gap:6px}
+  .app-install,.app-play{min-width:62px;padding:8px 10px;font-size:.8rem}
+}
+@media(max-width:360px){
+  .app-row{flex-wrap:wrap}
+  .app-details{min-width:calc(100% - 80px)}
+  .app-buttons{margin-left:71px}
+}
