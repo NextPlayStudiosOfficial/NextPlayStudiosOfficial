@@ -33,12 +33,6 @@ if ("IntersectionObserver" in window) {
   });
 }
 
-/* Play Now */
-$("playBtn").addEventListener("click", () => {
-  if (CONFIG.cityRiderUrl) location.href = CONFIG.cityRiderUrl;
-  else $("playDialog").showModal();
-});
-
 /* Community feedback form (Supabase REST API) */
 const feedbackList = $("feedbackList");
 function escapeHTML(value) {
