@@ -248,198 +248,41 @@
     </div>
   </div>
 
-  <script>
-    // ======= यहाँ अपना असली UPI ID और नाम डालें =======
-    const UPI_ID = "yourname@upi";
-    const UPI_NAME = "Help Nearby Hub";
-    document.getElementById('upi-display').textContent = UPI_ID;
-
-    // PWA Install Logic
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js');
-    }
-    let deferredPrompt;
-    const installBanner = document.getElementById('install-banner');
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      installBanner.style.display = 'flex';
-    });
-    document.getElementById('btn-install').addEventListener('click', async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      installBanner.style.display = 'none';
-    });
-    document.getElementById('btn-close-banner').addEventListener('click', () => {
-      installBanner.style.display = 'none';
-    });
-
-    // Data
-    const defaultItems = [
-      {
-        id: 1,
-        category: 'किताबें',
-        title: '12वीं क्लास की आर्ट्स किताबें (पूरा सेट)',
-        desc: 'इतिहास, भूगोल और राजनीति विज्ञान की किताबें अच्छी हालत में हैं।',
-        donorName: 'राहुल',
-        location: 'जयपुर',
-        phone: '9999999999',
-        contactPref: 'both',
-        claimed: false
-      },
-      {
-        id: 2,
-        category: 'कपड़े',
-        title: 'सर्दी के गर्म कपड़े (बच्चों के लिए)',
-        desc: '2 स्वेटर और 1 जैकेट (उम्र 8–12 साल), बिल्कुल साफ़।',
-        donorName: 'विवेक',
-        location: 'सांगानेर, जयपुर',
-        phone: '8888888888',
-        contactPref: 'wa',
-        claimed: false
-      }
-    ];
-
-    let items = JSON.parse(localStorage.getItem('helpNearbyHubV2')) || defaultItems;
-    let currentFilter = 'All';
-
-    function saveItems() {
-      localStorage.setItem('helpNearbyHubV2', JSON.stringify(items));
-      updateStats();
-    }
-
-    function updateStats() {
-      const avail = items.filter(i => !i.claimed).length;
-      const helped = items.filter(i => i.claimed).length;
-      document.getElementById('stat-avail').textContent = avail;
-      document.getElementById('stat-helped').textContent = helped;
-      document.getElementById('stat-total').textContent = items.length;
-    }
-
-    function switchTab(tab, el) {
-      document.getElementById('receive-section').classList.toggle('hidden', tab !== 'receive');
-      document.getElementById('donate-section').classList.toggle('hidden', tab !== 'donate');
-      document.getElementById('money-section').classList.toggle('hidden', tab !== 'money');
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      el.classList.add('active');
-      if (tab === 'receive') renderItems();
-    }
-
-    function setFilter(cat, el) {
-      currentFilter = cat;
-      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
-      el.classList.add('active');
-      renderItems();
-    }
-
-    function claimItem(id) {
-      const item = items.find(i => i.id === id);
-      if (item && confirm('क्या आप यह सामान लेना चाहते हैं? इसके बाद यह "ले लिया गया" दिखेगा।')) {
-        item.claimed = true;
-        saveItems();
-        renderItems();
-      }
-    }
-
-    function shareItem(title, location) {
-      const text = `🤝 Help Nearby Hub पर यह सामान फ्री में उपलब्ध है:\n"${title}" (स्थान: ${location})\nयहाँ देखें: ${window.location.href}`;
-      if (navigator.share) {
-        navigator.share({ title: 'Help Nearby Hub', text });
-      } else {
-        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-      }
-    }
-
-    function renderItems() {
-      const list = document.getElementById('items-list');
-      const query = document.getElementById('search-input').value.trim().toLowerCase();
-
-      const filtered = items.filter(i => {
-        const matchCat = currentFilter === 'All' || i.category === currentFilter;
-        const matchQuery = !query ||
-          i.title.toLowerCase().includes(query) ||
-          i.location.toLowerCase().includes(query) ||
-          i.desc.toLowerCase().includes(query);
-        return matchCat && matchQuery;
-      });
-
-      if (filtered.length === 0) {
-        list.innerHTML = '<div class="card" style="text-align:center; color:#64748b;">कोई सामान नहीं मिला।</div>';
-        return;
-      }
-
-      list.innerHTML = filtered.map(item => {
-        const waMsg = encodeURIComponent(`नमस्ते ${item.donorName} जी, मैंने Help Nearby Hub पर आपका "${item.title}" देखा। क्या यह अभी उपलब्ध है?`);
-        const showCall = !item.claimed && (item.contactPref === 'both' || item.contactPref === 'call');
-        const showWA = !item.claimed && (item.contactPref === 'both' || item.contactPref === 'wa');
-
-        return `
-          <div class="card">
-            <div class="card-top">
-              <span class="badge ${item.claimed ? 'claimed' : ''}">${item.category}</span>
-              <span style="font-size:12px; font-weight:700; color:${item.claimed ? '#64748b' : '#16a34a'};">
-                ${item.claimed ? 'मदद पूरी हुई ✓' : 'उपलब्ध'}
-              </span>
-            </div>
-            <h3>${item.title}</h3>
-            <p>${item.desc}</p>
-            <div class="meta">👤 ${item.donorName} &nbsp;|&nbsp; 📍 ${item.location}</div>
-            <div class="actions">
-              <button class="btn btn-green" onclick="claimItem(${item.id})" ${item.claimed ? 'disabled' : ''}>
-                ${item.claimed ? 'ले लिया गया' : 'मुझे चाहिए'}
-              </button>
-              ${showWA ? `<a class="btn btn-wa" href="https://wa.me/91${item.phone}?text=${waMsg}" target="_blank">💬 WhatsApp</a>` : ''}
-              ${showCall ? `<a class="btn btn-dark" href="tel:${item.phone}">📞 कॉल</a>` : ''}
-              <button class="btn btn-share" onclick="shareItem('${item.title.replace(/'/g, '')}', '${item.location.replace(/'/g, '')}')">📤</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    document.getElementById('donate-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const newItem = {
-        id: Date.now(),
-        category: document.getElementById('category').value,
-        title: document.getElementById('title').value.trim(),
-        desc: document.getElementById('desc').value.trim(),
-        donorName: document.getElementById('donorName').value.trim(),
-        location: document.getElementById('location').value.trim(),
-        phone: document.getElementById('phone').value.trim(),
-        contactPref: document.getElementById('contactPref').value,
-        claimed: false
-      };
-      items.unshift(newItem);
-      saveItems();
-      e.target.reset();
-      alert('धन्यवाद! आपका सामान मदद सूची में जुड़ गया है। 🙏');
-      switchTab('receive', document.querySelectorAll('.tab-btn')[0]);
-    });
-
-    function payUPI(amount) {
-      const url = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_NAME)}&am=${amount}&cu=INR&tn=${encodeURIComponent('Help Nearby Hub Donation')}`;
-      window.location.href = url;
-    }
-
-    function payCustomUPI() {
-      const amt = parseFloat(document.getElementById('custom-amt').value);
-      if (!amt || amt < 1) {
-        alert('कृपया सही राशि (₹) डालें।');
-        return;
-      }
-      payUPI(amt);
-    }
-
-    function copyUPI() {
-      navigator.clipboard.writeText(UPI_ID);
-      alert('UPI ID कॉपी हो गया: ' + UPI_ID);
-    }
-
-    updateStats();
-    renderItems();
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const UPI_ID="yourname@upi", UPI_NAME="Help Nearby Hub";
+document.getElementById('upi-display').textContent=UPI_ID;
+const supabase=window.supabase.createClient("https://zjndidccbcdctxcfnptg.supabase.co","sb_publishable_VigWFyL8Wt63Cspj-GosBg_XtHrG-VG");
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+let deferredPrompt;
+const installBanner=document.getElementById('install-banner');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBanner.style.display='flex';});
+document.getElementById('btn-install').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBanner.style.display='none';};
+document.getElementById('btn-close-banner').onclick=()=>installBanner.style.display='none';
+let items=[],currentFilter='All',currentUser=null;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function authMsg(t,bad=false){const e=document.getElementById('auth-status');e.textContent=t;e.style.color=bad?'#b91c1c':'#15803d';}
+async function refreshAuth(){const {data:{user}}=await supabase.auth.getUser();currentUser=user;['login-btn','signup-btn'].forEach(id=>document.getElementById(id).style.display=user?'none':'');document.getElementById('logout-btn').style.display=user?'':'none';document.getElementById('my-donations-panel').style.display=user?'':'none';authMsg(user?'Login: '+user.email:'अभी Login नहीं है।');await loadItems();if(user)await loadMyDonations();}
+document.getElementById('login-btn').onclick=async()=>{const {error}=await supabase.auth.signInWithPassword({email:document.getElementById('auth-email').value.trim(),password:document.getElementById('auth-password').value});if(error)return authMsg(error.message,true);await refreshAuth();};
+document.getElementById('signup-btn').onclick=async()=>{const password=document.getElementById('auth-password').value;if(password.length<8)return authMsg('पासवर्ड कम से कम 8 अक्षर का रखें।',true);const {data,error}=await supabase.auth.signUp({email:document.getElementById('auth-email').value.trim(),password});if(error)return authMsg(error.message,true);authMsg(data.session?'अकाउंट बन गया।':'अकाउंट बन गया। ईमेल confirmation करके Login करें।');if(data.session)await refreshAuth();};
+document.getElementById('logout-btn').onclick=async()=>{await supabase.auth.signOut();await refreshAuth();};
+supabase.auth.onAuthStateChange(()=>setTimeout(refreshAuth,0));
+async function loadItems(){const {data,error}=await supabase.rpc('hn_public_listings');if(error){document.getElementById('items-list').innerHTML='<div class="card">Database migration बाकी है। SQL migration लागू करने के बाद यह सूची खुलेगी।</div>';console.error(error);return;}items=data||[];updateStats();renderItems();}
+function updateStats(){document.getElementById('stat-avail').textContent=items.filter(x=>x.status==='available').length;document.getElementById('stat-helped').textContent=items.filter(x=>x.status==='completed').length;document.getElementById('stat-total').textContent=items.length;}
+function switchTab(tab,el){['receive','donate','money'].forEach(x=>document.getElementById(x+'-section').classList.toggle('hidden',x!==tab));document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));el.classList.add('active');if(tab==='receive')renderItems();}
+function setFilter(cat,el){currentFilter=cat;document.querySelectorAll('.filter-chip').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderItems();}
+async function claimItem(id){if(!currentUser)return alert('Request भेजने से पहले Login करें।');const item=items.find(x=>x.id===id);if(!item||item.status!=='available')return alert('यह सामान अभी उपलब्ध नहीं है।');const name=prompt('Request में अपना नाम लिखें:');if(!name?.trim())return;const {error}=await supabase.from('hn_requests').insert({item_id:id,requester_id:currentUser.id,requester_name:name.trim(),message:'Help Nearby से सामान लेने की Request'});if(error)return alert(error.code==='23505'?'आपकी Request पहले से मौजूद है।':error.message);alert('Request Donor को भेज दी गई है।');await loadMyDonations();}
+function shareItem(title,location){const text='Help Nearby Hub: '+title+' ('+location+') '+location.href;if(navigator.share)navigator.share({title:'Help Nearby Hub',text});else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');}
+function renderItems(){const list=document.getElementById('items-list'),q=document.getElementById('search-input').value.trim().toLowerCase();const arr=items.filter(x=>(currentFilter==='All'||x.category===currentFilter)&&(!q||[x.title,x.location,x.description].some(v=>String(v||'').toLowerCase().includes(q))));if(!arr.length){list.innerHTML='<div class="card">अभी कोई सामान उपलब्ध नहीं है।</div>';return;}list.innerHTML=arr.map(x=>{const done=x.status!=='available',status=x.status==='completed'?'मदद पूरी हुई ✓':x.status==='reserved'?'Reserved':'उपलब्ध';return '<div class="card"><div class="card-top"><span class="badge '+(done?'claimed':'')+'">'+esc(x.category)+'</span><b>'+status+'</b></div><h3>'+esc(x.title)+'</h3><p>'+esc(x.description)+'</p><div class="meta">👤 '+esc(x.donor_name)+' | 📍 '+esc(x.location)+'</div><div class="actions"><button class="btn btn-green" '+(done?'disabled':'')+' onclick="claimItem(\''+x.id+'\')">'+(done?'अभी उपलब्ध नहीं':'मुझे चाहिए')+'</button><button class="btn btn-share" onclick="shareItem('+JSON.stringify(x.title)+','+JSON.stringify(x.location)+')">📤</button></div></div>';}).join('');}
+document.getElementById('donate-form').onsubmit=async e=>{e.preventDefault();if(!currentUser)return alert('सामान दान करने से पहले Login करें।');const row={donor_id:currentUser.id,category:category.value,title:title.value.trim(),description:desc.value.trim(),donor_name:donorName.value.trim(),location:location.value.trim(),phone:phone.value.trim(),contact_pref:contactPref.value};const {error}=await supabase.from('hn_items').insert(row);if(error)return alert('लिस्टिंग सेव नहीं हुई: '+error.message);e.target.reset();alert('आपका सामान सूची में जुड़ गया।');await loadItems();await loadMyDonations();switchTab('receive',document.querySelectorAll('.tab-btn')[0]);};
+async function loadMyDonations(){if(!currentUser)return;const root=document.getElementById('my-donations-list');const {data:mine,error}=await supabase.from('hn_items').select('id,title,status').eq('donor_id',currentUser.id).order('created_at',{ascending:false});if(error){root.textContent=error.message;return;}if(!mine.length){root.textContent='अभी आपकी कोई लिस्टिंग नहीं है।';return;}const {data:reqs,error:re}=await supabase.from('hn_requests').select('id,item_id,requester_name,message,status').in('item_id',mine.map(x=>x.id));if(re){root.textContent=re.message;return;}root.innerHTML=mine.map(x=>'<div class="card"><b>'+esc(x.title)+'</b><p>Status: '+esc(x.status)+'</p>'+reqs.filter(r=>r.item_id===x.id).map(r=>'<div style="border-top:1px solid #ddd;padding:8px 0"><b>'+esc(r.requester_name)+'</b><p>'+esc(r.message)+' · '+esc(r.status)+'</p>'+(r.status==='pending'?'<button class="btn btn-green" onclick="acceptRequest(\''+r.id+'\')">Accept</button> <button class="btn btn-dark" onclick="rejectRequest(\''+r.id+'\')">Reject</button>':'')+'</div>').join('')+(x.status==='reserved'?'<button class="btn btn-green" onclick="completeItem(\''+x.id+'\')">सामान दे दिया</button>':'')+'</div>').join('');}
+async function acceptRequest(id){const {error}=await supabase.rpc('hn_accept_request',{p_request_id:id});if(error)return alert(error.message);await loadItems();await loadMyDonations();}
+async function rejectRequest(id){const {error}=await supabase.rpc('hn_reject_request',{p_request_id:id});if(error)return alert(error.message);await loadMyDonations();}
+async function completeItem(id){if(!confirm('क्या सामान वास्तव में दे दिया गया है?'))return;const {error}=await supabase.rpc('hn_mark_completed',{p_item_id:id});if(error)return alert(error.message);await loadItems();await loadMyDonations();}
+function payUPI(amount){location.href='upi://pay?pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent(UPI_NAME)+'&am='+amount+'&cu=INR&tn=Help%20Nearby%20Donation';}
+function payCustomUPI(){const amt=Number(document.getElementById('custom-amt').value);if(!amt||amt<1)return alert('सही राशि डालें।');payUPI(amt);}
+function copyUPI(){navigator.clipboard.writeText(UPI_ID);alert('UPI ID कॉपी हो गया: '+UPI_ID);}
+refreshAuth();
+</script>
 </body>
 </html>
