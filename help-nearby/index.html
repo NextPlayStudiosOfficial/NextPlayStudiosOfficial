@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help Nearby Hub - मदद करें, मदद पाएँ</title>
+  <meta name="theme-color" content="#16a34a" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f1f5f9; color: #0f172a; padding-bottom: 80px; }
+
+    /* Install Banner */
+    #install-banner {
+      display: none; position: fixed; top: 0; left: 0; width: 100%;
+      background: #0f172a; color: #fff; padding: 12px 16px; z-index: 99999;
+      align-items: center; justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    }
+    #install-banner span { font-size: 13px; font-weight: 700; }
+    #btn-install {
+      background: #22c55e; color: #fff; border: none; padding: 8px 14px;
+      border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 13px;
+    }
+    #btn-close-banner {
+      background: transparent; color: #94a3b8; border: none; font-size: 18px; cursor: pointer; margin-left: 8px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff; padding: 22px 16px 18px; text-align: center;
+      border-bottom-left-radius: 22px; border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
+    }
+    header h1 { font-size: 22px; margin-bottom: 4px; }
+    header p { font-size: 13px; opacity: 0.92; margin-bottom: 14px; }
+
+    /* Impact Stats */
+    .stats {
+      display: flex; justify-content: center; gap: 12px; max-width: 420px; margin: 0 auto;
+    }
+    .stat-box {
+      flex: 1; background: rgba(255,255,255,0.18); padding: 8px; border-radius: 12px;
+    }
+    .stat-box strong { display: block; font-size: 18px; }
+    .stat-box span { font-size: 11px; opacity: 0.9; }
+
+    /* Main Tabs */
+    .tabs {
+      display: flex; gap: 6px; padding: 14px 12px; max-width: 620px; margin: 0 auto;
+    }
+    .tab-btn {
+      flex: 1; padding: 10px 6px; border: none; border-radius: 12px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+      background: #e2e8f0; color: #334155; transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: #16a34a; color: #fff; box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3);
+    }
+
+    .container { max-width: 620px; margin: 0 auto; padding: 0 12px; }
+
+    /* Search */
+    .search-box {
+      width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid #cbd5e1;
+      font-size: 14px; margin-bottom: 10px; outline: none; background: #fff;
+    }
+    .search-box:focus { border-color: #16a34a; }
+
+    /* Filters */
+    .filters { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 4px; }
+    .filter-chip {
+      padding: 6px 12px; border-radius: 20px; border: 1px solid #cbd5e1;
+      background: #fff; color: #334155; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .filter-chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+    /* Item Card */
+    .card {
+      background: #fff; border-radius: 14px; padding: 15px; margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #e2e8f0;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; background: #dcfce7; color: #166534; }
+    .badge.claimed { background: #f1f5f9; color: #64748b; }
+    .card h3 { font-size: 16px; margin-bottom: 5px; }
+    .card p { font-size: 13px; color: #475569; margin-bottom: 8px; line-height: 1.4; }
+    .meta { font-size: 12px; color: #64748b; margin-bottom: 10px; }
+
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn {
+      flex: 1; min-width: 90px; border: none; padding: 9px 10px; border-radius: 10px;
+      font-weight: 700; font-size: 12px; cursor: pointer; text-align: center; text-decoration: none;
+    }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-wa { background: #25D366; color: #fff; }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-share { background: #e2e8f0; color: #0f172a; flex: 0 0 auto; }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+
+    /* Form & UPI */
+    .panel { background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #1e293b; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; outline: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #16a34a; }
+
+    .amt-grid { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+    .amt-btn {
+      flex: 1; min-width: 70px; padding: 10px; border: 2px solid #16a34a; background: #f0fdf4;
+      color: #15803d; font-weight: 700; border-radius: 10px; cursor: pointer; font-size: 14px;
+    }
+    .amt-btn:hover { background: #16a34a; color: #fff; }
+
+    .safety-note {
+      background: #fef9c3; border: 1px solid #facc15; color: #713f12;
+      padding: 10px 12px; border-radius: 10px; font-size: 12px; margin-top: 12px; line-height: 1.45;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Install Pop-up -->
+  <div id="install-banner">
+    <span>🤝 Help Nearby Hub इंस्टॉल करें!</span>
+    <div style="display:flex; align-items:center;">
+      <button id="btn-install">Install</button>
+      <button id="btn-close-banner">✕</button>
+    </div>
+  </div>
+
+  <header>
+    <h1>🤝 Help Nearby Hub</h1>
+    <p>सामान और आर्थिक मदद — सीधे ज़रूरतमंद तक</p>
+    <div class="stats">
+      <div class="stat-box"><strong id="stat-avail">0</strong><span>उपलब्ध मदद</span></div>
+      <div class="stat-box"><strong id="stat-helped">0</strong><span>पहुँचाई गई मदद</span></div>
+      <div class="stat-box"><strong id="stat-total">0</strong><span>कुल लिस्टिंग</span></div>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('receive', this)">🔍 मदद लें</button>
+    <button class="tab-btn" onclick="switchTab('donate', this)">🎁 सामान दान करें</button>
+    <button class="tab-btn" onclick="switchTab('money', this)">₹ आर्थिक मदद</button>
+  </div>
+
+  <div class="container">
+    <!-- TAB 1: Receive -->
+    <div id="receive-section">
+      <input type="text" id="search-input" class="search-box" placeholder="🔍 सामान या शहर/इलाका खोजें (जैसे: किताब, जयपुर)..." oninput="renderItems()" />
+      <div class="filters">
+        <button class="filter-chip active" onclick="setFilter('All', this)">सब</button>
+        <button class="filter-chip" onclick="setFilter('किताबें', this)">📚 किताबें</button>
+        <button class="filter-chip" onclick="setFilter('कपड़े', this)">👕 कपड़े</button>
+        <button class="filter-chip" onclick="setFilter('राशन/खाना', this)">🍚 राशन</button>
+        <button class="filter-chip" onclick="setFilter('दवाइयाँ', this)">💊 दवाइयाँ</button>
+        <button class="filter-chip" onclick="setFilter('खिलौने', this)">🧸 खिलौने</button>
+        <button class="filter-chip" onclick="setFilter('इलेक्ट्रॉनिक्स', this)">📱 इलेक्ट्रॉनिक्स</button>
+        <button class="filter-chip" onclick="setFilter('अन्य', this)">🎒 अन्य</button>
+      </div>
+      <div id="items-list"></div>
+      <div class="safety-note">
+        <strong>सुरक्षा सुझाव:</strong> सामान लेने-देने के लिए हमेशा किसी सार्वजनिक स्थान (बाज़ार, मेट्रो/बस स्टॉप, स्कूल या कॉलोनी गेट) पर मिलें और अपना OTP या बैंक पिन कभी किसी को न बताएँ।
+      </div>
+    </div>
+
+    <!-- TAB 2: Donate Item -->
+    <div id="donate-section" class="hidden">
+      <div class="panel">
+        <h3 style="margin-bottom:12px; color:#15803d;">🎁 अपना सामान दान (Donate) करें</h3>
+        <form id="donate-form">
+          <div class="form-group">
+            <label>कैटेगरी</label>
+            <select id="category" required>
+              <option value="किताबें">📚 किताबें / नोट्स</option>
+              <option value="कपड़े">👕 कपड़े / जूते</option>
+              <option value="राशन/खाना">🍚 राशन / खाना</option>
+              <option value="दवाइयाँ">💊 दवाइयाँ / मेडिकल सामान</option>
+              <option value="खिलौने">🧸 खिलौने / बच्चों का सामान</option>
+              <option value="इलेक्ट्रॉनिक्स">📱 इलेक्ट्रॉनिक्स / पुराना फ़ोन</option>
+              <option value="अन्य">🎒 अन्य ज़रूरी सामान</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>सामान का नाम</label>
+            <input type="text" id="title" placeholder="जैसे: कक्षा 12 की किताबें या गर्म जैकेट" required />
+          </div>
+          <div class="form-group">
+            <label>हालत / मात्रा / ज़रूरी जानकारी</label>
+            <textarea id="desc" rows="2" placeholder="जैसे: साफ़ हालत में, 2 जोड़ी कपड़े" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>आपका नाम</label>
+            <input type="text" id="donorName" placeholder="आपका नाम" required />
+          </div>
+          <div class="form-group">
+            <label>इलाका / शहर</label>
+            <input type="text" id="location" placeholder="जैसे: जयपुर, सांगानेर" required />
+          </div>
+          <div class="form-group">
+            <label>मोबाइल / WhatsApp नंबर (10 अंक)</label>
+            <input type="tel" id="phone" placeholder="98XXXXXXXX" pattern="[0-9]{10}" required />
+          </div>
+          <div class="form-group">
+            <label>संपर्क का तरीका</label>
+            <select id="contactPref">
+              <option value="both">📞 कॉल और 💬 WhatsApp दोनों</option>
+              <option value="wa">💬 केवल WhatsApp मैसेज</option>
+              <option value="call">📞 केवल फ़ोन कॉल</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-green" style="width:100%; font-size:15px; padding:12px;">मदद सूची में जोड़ें ✅</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- TAB 3: Money Donation (UPI) -->
+    <div id="money-section" class="hidden">
+      <div class="panel" style="text-align:center;">
+        <h3 style="color:#15803d; margin-bottom:8px;">₹ आर्थिक मदद (Donation)</h3>
+        <p style="font-size:13px; color:#475569; margin-bottom:12px;">
+          आपकी छोटी सी राशि किसी ज़रूरतमंद की किताबों, राशन या दवाइयों में काम आ सकती है।
+        </p>
+
+        <div class="amt-grid">
+          <button class="amt-btn" onclick="payUPI(51)">₹51</button>
+          <button class="amt-btn" onclick="payUPI(101)">₹101</button>
+          <button class="amt-btn" onclick="payUPI(251)">₹251</button>
+          <button class="amt-btn" onclick="payUPI(501)">₹501</button>
+        </div>
+
+        <div class="form-group" style="text-align:left;">
+          <label>या अपनी मर्ज़ी की राशि (₹) डालें</label>
+          <input type="number" id="custom-amt" min="1" placeholder="जैसे: 200" />
+        </div>
+        <button class="btn btn-green" style="width:100%; font-size:15px; padding:12px;" onclick="payCustomUPI()">UPI ऐप से दान करें (GPay / PhonePe / Paytm)</button>
+
+        <div style="margin-top:14px; font-size:12px; color:#64748b;">
+          UPI ID: <strong id="upi-display">yourname@upi</strong>
+          <button onclick="copyUPI()" style="margin-left:6px; padding:3px 8px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; cursor:pointer;">Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ======= यहाँ अपना असली UPI ID और नाम डालें =======
+    const UPI_ID = "yourname@upi";
+    const UPI_NAME = "Help Nearby Hub";
+    document.getElementById('upi-display').textContent = UPI_ID;
+
+    // PWA Install Logic
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+    let deferredPrompt;
+    const installBanner = document.getElementById('install-banner');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBanner.style.display = 'flex';
+    });
+    document.getElementById('btn-install').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBanner.style.display = 'none';
+    });
+    document.getElementById('btn-close-banner').addEventListener('click', () => {
+      installBanner.style.display = 'none';
+    });
+
+    // Data
+    const defaultItems = [
+      {
+        id: 1,
+        category: 'किताबें',
+        title: '12वीं क्लास की आर्ट्स किताबें (पूरा सेट)',
+        desc: 'इतिहास, भूगोल और राजनीति विज्ञान की किताबें अच्छी हालत में हैं।',
+        donorName: 'राहुल',
+        location: 'जयपुर',
+        phone: '9999999999',
+        contactPref: 'both',
+        claimed: false
+      },
+      {
+        id: 2,
+        category: 'कपड़े',
+        title: 'सर्दी के गर्म कपड़े (बच्चों के लिए)',
+        desc: '2 स्वेटर और 1 जैकेट (उम्र 8–12 साल), बिल्कुल साफ़।',
+        donorName: 'विवेक',
+        location: 'सांगानेर, जयपुर',
+        phone: '8888888888',
+        contactPref: 'wa',
+        claimed: false
+      }
+    ];
+
+    let items = JSON.parse(localStorage.getItem('helpNearbyHubV2')) || defaultItems;
+    let currentFilter = 'All';
+
+    function saveItems() {
+      localStorage.setItem('helpNearbyHubV2', JSON.stringify(items));
+      updateStats();
+    }
+
+    function updateStats() {
+      const avail = items.filter(i => !i.claimed).length;
+      const helped = items.filter(i => i.claimed).length;
+      document.getElementById('stat-avail').textContent = avail;
+      document.getElementById('stat-helped').textContent = helped;
+      document.getElementById('stat-total').textContent = items.length;
+    }
+
+    function switchTab(tab, el) {
+      document.getElementById('receive-section').classList.toggle('hidden', tab !== 'receive');
+      document.getElementById('donate-section').classList.toggle('hidden', tab !== 'donate');
+      document.getElementById('money-section').classList.toggle('hidden', tab !== 'money');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      if (tab === 'receive') renderItems();
+    }
+
+    function setFilter(cat, el) {
+      currentFilter = cat;
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      renderItems();
+    }
+
+    function claimItem(id) {
+      const item = items.find(i => i.id === id);
+      if (item && confirm('क्या आप यह सामान लेना चाहते हैं? इसके बाद यह "ले लिया गया" दिखेगा।')) {
+        item.claimed = true;
+        saveItems();
+        renderItems();
+      }
+    }
+
+    function shareItem(title, location) {
+      const text = `🤝 Help Nearby Hub पर यह सामान फ्री में उपलब्ध है:\n"${title}" (स्थान: ${location})\nयहाँ देखें: ${window.location.href}`;
+      if (navigator.share) {
+        navigator.share({ title: 'Help Nearby Hub', text });
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+      }
+    }
+
+    function renderItems() {
+      const list = document.getElementById('items-list');
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+
+      const filtered = items.filter(i => {
+        const matchCat = currentFilter === 'All' || i.category === currentFilter;
+        const matchQuery = !query ||
+          i.title.toLowerCase().includes(query) ||
+          i.location.toLowerCase().includes(query) ||
+          i.desc.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<div class="card" style="text-align:center; color:#64748b;">कोई सामान नहीं मिला।</div>';
+        return;
+      }
+
+      list.innerHTML = filtered.map(item => {
+        const waMsg = encodeURIComponent(`नमस्ते ${item.donorName} जी, मैंने Help Nearby Hub पर आपका "${item.title}" देखा। क्या यह अभी उपलब्ध है?`);
+        const showCall = !item.claimed && (item.contactPref === 'both' || item.contactPref === 'call');
+        const showWA = !item.claimed && (item.contactPref === 'both' || item.contactPref === 'wa');
+
+        return `
+          <div class="card">
+            <div class="card-top">
+              <span class="badge ${item.claimed ? 'claimed' : ''}">${item.category}</span>
+              <span style="font-size:12px; font-weight:700; color:${item.claimed ? '#64748b' : '#16a34a'};">
+                ${item.claimed ? 'मदद पूरी हुई ✓' : 'उपलब्ध'}
+              </span>
+            </div>
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
+            <div class="meta">👤 ${item.donorName} &nbsp;|&nbsp; 📍 ${item.location}</div>
+            <div class="actions">
+              <button class="btn btn-green" onclick="claimItem(${item.id})" ${item.claimed ? 'disabled' : ''}>
+                ${item.claimed ? 'ले लिया गया' : 'मुझे चाहिए'}
+              </button>
+              ${showWA ? `<a class="btn btn-wa" href="https://wa.me/91${item.phone}?text=${waMsg}" target="_blank">💬 WhatsApp</a>` : ''}
+              ${showCall ? `<a class="btn btn-dark" href="tel:${item.phone}">📞 कॉल</a>` : ''}
+              <button class="btn btn-share" onclick="shareItem('${item.title.replace(/'/g, '')}', '${item.location.replace(/'/g, '')}')">📤</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('donate-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const newItem = {
+        id: Date.now(),
+        category: document.getElementById('category').value,
+        title: document.getElementById('title').value.trim(),
+        desc: document.getElementById('desc').value.trim(),
+        donorName: document.getElementById('donorName').value.trim(),
+        location: document.getElementById('location').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        contactPref: document.getElementById('contactPref').value,
+        claimed: false
+      };
+      items.unshift(newItem);
+      saveItems();
+      e.target.reset();
+      alert('धन्यवाद! आपका सामान मदद सूची में जुड़ गया है। 🙏');
+      switchTab('receive', document.querySelectorAll('.tab-btn')[0]);
+    });
+
+    function payUPI(amount) {
+      const url = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_NAME)}&am=${amount}&cu=INR&tn=${encodeURIComponent('Help Nearby Hub Donation')}`;
+      window.location.href = url;
+    }
+
+    function payCustomUPI() {
+      const amt = parseFloat(document.getElementById('custom-amt').value);
+      if (!amt || amt < 1) {
+        alert('कृपया सही राशि (₹) डालें।');
+        return;
+      }
+      payUPI(amt);
+    }
+
+    function copyUPI() {
+      navigator.clipboard.writeText(UPI_ID);
+      alert('UPI ID कॉपी हो गया: ' + UPI_ID);
+    }
+
+    updateStats();
+    renderItems();
+  </script>
+</body>
+</html>
