@@ -100,15 +100,13 @@ begin
   end if;
 
   if p_pin !~ '^[0-9]{4}$' or extensions.crypt(p_pin, saved_hash) <> saved_hash then
-    insert into public.hn_pin_attempts(item_id, failed_attempts, locked_until)
+    insert into public.hn_pin_attempts as a(item_id, failed_attempts, locked_until)
     values(p_item_id, 1, null)
     on conflict(item_id) do update set
-      failed_attempts = case when public.hn_pin_attempts.locked_until is not null
-        and public.hn_pin_attempts.locked_until <= now() then 1
-        else public.hn_pin_attempts.failed_attempts + 1 end,
-      locked_until = case when (case when public.hn_pin_attempts.locked_until is not null
-        and public.hn_pin_attempts.locked_until <= now() then 1
-        else public.hn_pin_attempts.failed_attempts + 1 end) >= 5
+      failed_attempts = case when a.locked_until is not null and a.locked_until <= now()
+        then 1 else a.failed_attempts + 1 end,
+      locked_until = case when (case when a.locked_until is not null and a.locked_until <= now()
+        then 1 else a.failed_attempts + 1 end) >= 5
         then now() + interval '15 minutes' else null end;
     return false;
   end if;
