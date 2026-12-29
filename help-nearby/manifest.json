@@ -1,17 +1,20 @@
 {
+  "id": "./",
   "name": "Help Nearby Hub",
   "short_name": "Help Nearby",
   "description": "ज़रूरतमंदों के लिए किताबें, कपड़े, राशन, दवाइयाँ और आर्थिक मदद का मंच।",
-  "start_url": "./index.html",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0f172a",
+  "orientation": "portrait",
+  "background_color": "#f1f5f9",
   "theme_color": "#16a34a",
   "icons": [
     {
       "src": "../help-nearby-icon.svg",
-      "sizes": "any",
+      "sizes": "192x192 512x512",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
