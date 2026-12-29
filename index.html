@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css">\n<link rel="manifest" href="city-rider.webmanifest">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -66,54 +66,39 @@
     <div class="wrap">
       <div class="store-heading">
         <div>
-          <p class="store-eyebrow">NEXTPLAY APP STORE</p>
-          <h2>Explore Apps</h2>
-          <p class="sub">Discover everything made by NextPlay Studios, all in one place.</p>
+          <p class="store-eyebrow">NEXTPLAY STUDIOS</p>
+          <h2>Our Apps</h2>
+          <p class="sub">Explore and install our apps.</p>
         </div>
       </div>
 
-      <div class="your-apps">
-        <div class="category-heading">
-          <div><h3>Your Apps</h3><p>Made by NextPlay Studios</p></div>
-          <span class="app-count">2 APPS</span>
-        </div>
-        <div class="your-app-grid">
-          <a class="your-app" href="CityRider.html">
-            <img src="icon-192.png" alt="City Rider app icon">
-            <span><strong>City Rider</strong><small>Racing Game</small></span>
-            <span class="app-action">Open</span>
-          </a>
-          <a class="your-app" href="help-nearby/">
-            <span class="app-emoji help-icon" aria-hidden="true">🤝</span>
-            <span><strong>Help Nearby Hub</strong><small>Donate &amp; Help</small></span>
-            <span class="app-action">Open</span>
-          </a>
-        </div>
-      </div>
+      <div class="app-list">
+        <article class="app-row">
+          <img class="app-logo" src="icon-192.png" alt="City Rider game logo">
+          <div class="app-details">
+            <h3>City Rider</h3>
+            <p>Jaipur City • Racing Game</p>
+            <span class="app-developer">NextPlay Studios</span>
+          </div>
+          <div class="app-buttons">
+            <button class="app-install" id="installCityRiderBtn" type="button">Install</button>
+            <a class="app-play" href="CityRider.html">Play</a>
+          </div>
+        </article>
 
-      <div class="app-category">
-        <div class="category-heading">
-          <div><h3>Games</h3><p>Play and explore</p></div>
-          <span class="category-mark">01</span>
-        </div>
-        <a class="category-app" href="CityRider.html">
-          <img src="icon-192.png" alt="City Rider app icon">
-          <span class="category-app-info"><strong>City Rider</strong><small>Racing • Jaipur city adventure</small><small class="app-byline">By NextPlay Studios</small></span>
-          <span class="app-action">Play</span>
-        </a>
+        <article class="app-row">
+          <img class="app-logo" src="help-nearby-icon.svg" alt="Help Nearby app logo">
+          <div class="app-details">
+            <h3>Help Nearby Hub</h3>
+            <p>Donate • Support • Community</p>
+            <span class="app-developer">NextPlay Studios</span>
+          </div>
+          <div class="app-buttons">
+            <a class="app-install" href="help-nearby/">Install</a>
+          </div>
+        </article>
       </div>
-
-      <div class="app-category">
-        <div class="category-heading">
-          <div><h3>Community &amp; Help</h3><p>Apps that bring people together</p></div>
-          <span class="category-mark">02</span>
-        </div>
-        <a class="category-app" href="help-nearby/">
-          <span class="app-emoji help-icon category-icon" aria-hidden="true">🤝</span>
-          <span class="category-app-info"><strong>Help Nearby Hub</strong><small>Donate, support and help your community</small><small class="app-byline">By NextPlay Studios</small></span>
-          <span class="app-action">Open</span>
-        </a>
-      </div>
+      <p class="app-install-note" id="cityRiderInstallNote" role="status" aria-live="polite"></p>
     </div>
   </section>
 
