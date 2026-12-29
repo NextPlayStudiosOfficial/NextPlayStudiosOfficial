@@ -325,12 +325,16 @@ document.getElementById('request-form').onsubmit=async e=>{
  try{
   const {data,error}=await supabase.rpc('hn_create_request',{p_item_id:item.id,p_requester_name:name,p_requester_phone:phone,p_message:message||'मुझे यह सामान चाहिए।'});
   if(error)throw error;
-  document.getElementById('request-status').textContent='Request Pending — अब WhatsApp से डोनर को मैसेज भेजें।';
-  const donorPhone=String(item.donor_phone||'').replace(/[^0-9]/g,'');
-  const waNumber=donorPhone.length===10?'91'+donorPhone:donorPhone;
-  const waText='नमस्ते '+item.donor_name+' जी, Help Nearby पर आपके सामान “'+item.title+'” के लिए मेरी Request Pending है।\nनाम: '+name+'\nमोबाइल: '+phone+'\nमैसेज: '+(message||'मुझे यह सामान चाहिए।');
-  const wa=document.createElement('a');wa.href='https://wa.me/'+waNumber+'?text='+encodeURIComponent(waText);wa.target='_blank';wa.rel='noopener';wa.className='btn btn-wa';wa.style.display='block';wa.style.marginTop='10px';wa.textContent='WhatsApp पर डोनर को Request भेजें';
-  const status=document.getElementById('request-status');status.appendChild(document.createElement('br'));status.appendChild(wa);
+  document.getElementById('request-status').textContent='Request Pending — नीचे बटन दबाकर डोनर को WhatsApp पर भेजें।';
+  const donorPhone=String(data?.donor_phone||'').replace(/[^0-9]/g,'');
+  if(donorPhone){
+   const waNumber=donorPhone.length===10?'91'+donorPhone:donorPhone;
+   const waText='नमस्ते '+item.donor_name+' जी, Help Nearby पर आपके सामान “'+item.title+'” के लिए मेरी Request Pending है।\\nनाम: '+name+'\\nमोबाइल: '+phone+'\\nमैसेज: '+(message||'मुझे यह सामान चाहिए।');
+   const wa=document.createElement('a');wa.href='https://wa.me/'+waNumber+'?text='+encodeURIComponent(waText);wa.target='_blank';wa.rel='noopener';wa.className='btn btn-wa';wa.style.display='block';wa.style.marginTop='10px';wa.textContent='WhatsApp पर डोनर को Request भेजें';
+   const status=document.getElementById('request-status');status.appendChild(document.createElement('br'));status.appendChild(wa);
+  } else {
+   document.getElementById('request-status').textContent='Request Pending सेव हो गई, लेकिन डोनर का WhatsApp नंबर उपलब्ध नहीं है।';
+  }
   await loadItems();
  }catch(err){alert('Request सेव नहीं हुई: '+(err.message||err));}
  finally{btn.disabled=false;btn.textContent='Request भेजें';}
