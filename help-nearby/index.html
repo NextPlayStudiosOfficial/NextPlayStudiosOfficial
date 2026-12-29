@@ -273,8 +273,35 @@
     </div>
   </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;var f=document.createElement('script');f.src='https://unpkg.com/@supabase/supabase-js@2';document.head.appendChild(f)"></script>
 <script>
+async function loadSupabaseLibrary(){
+  const urls=[
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
+    'https://unpkg.com/@supabase/supabase-js@2'
+  ];
+  for(const url of urls){
+    try{
+      await new Promise((resolve,reject)=>{
+        const s=document.createElement('script');
+        s.src=url;
+        s.onload=resolve;
+        s.onerror=()=>reject(new Error('Could not load '+url));
+        document.head.appendChild(s);
+        setTimeout(()=>reject(new Error('Supabase library load timeout')),12000);
+      });
+      if(window.supabase?.createClient)return;
+    }catch(err){console.warn(err.message);}
+  }
+  throw new Error('Supabase library could not be loaded from either CDN.');
+}
+</script>
+<script>
+(async()=>{
+  try{await loadSupabaseLibrary();}
+  catch(err){
+    document.getElementById('items-list').innerHTML='<div class="card">ऐप की जरूरी लाइब्रेरी लोड नहीं हुई। इंटरनेट कनेक्शन जाँचकर पेज रीफ्रेश करें।</div>';
+    console.error(err);return;
+  }
 const UPI_ID="yourname@upi", UPI_NAME="Help Nearby Hub";
 document.getElementById('upi-display').textContent=UPI_ID;
 const supabase=window.supabase.createClient("https://zjndidccbcdctxcfnptg.supabase.co","sb_publishable_VigWFyL8Wt63Cspj-GosBg_XtHrG-VG");
@@ -373,6 +400,16 @@ function payUPI(amount){location.href='upi://pay?pa='+encodeURIComponent(UPI_ID)
 function payCustomUPI(){const amt=Number(document.getElementById('custom-amt').value);if(!amt||amt<1)return alert('सही राशि डालें।');payUPI(amt);}
 function copyUPI(){navigator.clipboard.writeText(UPI_ID);alert('UPI ID कॉपी हो गया: '+UPI_ID);}
 loadItems();
+window.switchTab=switchTab;
+window.setFilter=setFilter;
+window.payUPI=payUPI;
+window.payCustomUPI=payCustomUPI;
+window.copyUPI=copyUPI;
+})().catch(err=>{
+  console.error(err);
+  const list=document.getElementById('items-list');
+  if(list)list.innerHTML='<div class="card">ऐप में तकनीकी समस्या आ गई। पेज रीफ्रेश करें।</div>';
+});
 </script>
 </body>
 </html>
