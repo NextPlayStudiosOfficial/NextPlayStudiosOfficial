@@ -258,14 +258,51 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch
 let deferredPrompt;
 const installBanner=document.getElementById('install-banner');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBanner.style.display='flex';});
-document.getElementById('btn-install').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBanner.style.display='none';};
+const isAppInstalled=()=>window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
+if(isAppInstalled()) installBanner.style.display='none';
+document.getElementById('btn-install').onclick=async()=>{
+  if(isAppInstalled()){installBanner.style.display='none';return;}
+  if(!deferredPrompt){authMsg('Install विकल्प अभी उपलब्ध नहीं है। Chrome मेन्यू से “Add to Home screen” चुनें।',true);return;}
+  deferredPrompt.prompt();
+  const choice=await deferredPrompt.userChoice;
+  deferredPrompt=null;
+  installBanner.style.display='none';
+  if(choice?.outcome==='accepted') authMsg('Install अनुरोध स्वीकार हो गया।');
+};
 document.getElementById('btn-close-banner').onclick=()=>installBanner.style.display='none';
 let items=[],currentFilter='All',currentUser=null;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function authMsg(t,bad=false){const e=document.getElementById('auth-status');e.textContent=t;e.style.color=bad?'#b91c1c':'#15803d';}
 async function refreshAuth(){const {data:{user}}=await supabase.auth.getUser();currentUser=user;['login-btn','signup-btn'].forEach(id=>document.getElementById(id).style.display=user?'none':'');document.getElementById('logout-btn').style.display=user?'':'none';document.getElementById('my-donations-panel').style.display=user?'':'none';authMsg(user?'Login: '+user.email:'अभी Login नहीं है।');await loadItems();if(user)await loadMyDonations();}
-document.getElementById('login-btn').onclick=async()=>{const {error}=await supabase.auth.signInWithPassword({email:document.getElementById('auth-email').value.trim(),password:document.getElementById('auth-password').value});if(error)return authMsg(error.message,true);await refreshAuth();};
-document.getElementById('signup-btn').onclick=async()=>{const password=document.getElementById('auth-password').value;if(password.length<8)return authMsg('पासवर्ड कम से कम 8 अक्षर का रखें।',true);const {data,error}=await supabase.auth.signUp({email:document.getElementById('auth-email').value.trim(),password});if(error)return authMsg(error.message,true);authMsg(data.session?'अकाउंट बन गया।':'अकाउंट बन गया। ईमेल confirmation करके Login करें।');if(data.session)await refreshAuth();};
+async function runAuth(mode){
+  const email=document.getElementById('auth-email').value.trim();
+  const password=document.getElementById('auth-password').value;
+  const btn=document.getElementById(mode==='signup'?'signup-btn':'login-btn');
+  if(!email || !email.includes('@')) return authMsg('कृपया सही ईमेल पता लिखें।',true);
+  if(mode==='signup' && password.length<8) return authMsg('पासवर्ड कम से कम 8 अक्षर का रखें।',true);
+  if(!password) return authMsg('कृपया पासवर्ड लिखें।',true);
+  const oldText=btn.textContent; btn.disabled=true; btn.textContent='कृपया प्रतीक्षा करें...';
+  authMsg(mode==='signup'?'अकाउंट बनाया जा रहा है...':'Login हो रहा है...');
+  try{
+    if(!window.supabase || !supabase) throw new Error('Supabase कनेक्शन लोड नहीं हुआ। इंटरनेट चालू करके पेज Refresh करें।');
+    const result=mode==='signup'
+      ? await supabase.auth.signUp({email,password})
+      : await supabase.auth.signInWithPassword({email,password});
+    if(result.error) throw result.error;
+    if(mode==='signup'){
+      authMsg(result.data.session?'अकाउंट बन गया और Login हो गया।':'अकाउंट बन गया। अपने ईमेल में confirmation लिंक खोलें, फिर Login करें।');
+      if(result.data.session) await refreshAuth();
+    } else {
+      authMsg('Login सफल हुआ।');
+      await refreshAuth();
+    }
+  }catch(err){
+    console.error('Help Nearby auth error:',err);
+    authMsg(err?.message || 'अभी अकाउंट नहीं बन पाया। कृपया दोबारा कोशिश करें।',true);
+  }finally{btn.disabled=false;btn.textContent=oldText;}
+}
+document.getElementById('login-btn').onclick=()=>runAuth('login');
+document.getElementById('signup-btn').onclick=()=>runAuth('signup');
 document.getElementById('logout-btn').onclick=async()=>{await supabase.auth.signOut();await refreshAuth();};
 supabase.auth.onAuthStateChange(()=>setTimeout(refreshAuth,0));
 async function loadItems(){const {data,error}=await supabase.rpc('hn_public_listings');if(error){document.getElementById('items-list').innerHTML='<div class="card">Database migration बाकी है। SQL migration लागू करने के बाद यह सूची खुलेगी।</div>';console.error(error);return;}items=data||[];updateStats();renderItems();}
