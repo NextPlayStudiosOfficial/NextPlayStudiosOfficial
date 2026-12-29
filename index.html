@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3b82f6">
   <title>NextPlay Studios Official | CITY RIDER</title>
 <meta name="description" content="Welcome to NextPlay Studios Official. Explore and play CITY RIDER, created by Rahul.">
   <!-- Google tag (gtag.js) -->
@@ -175,5 +177,14 @@
 
 <script src="config.js"></script>
 <script src="script.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then((reg) => console.log('PWA Ready!', reg))
+        .catch((err) => console.log('PWA Error:', err));
+    });
+  }
+</script>
 </body>
 </html>
