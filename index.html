@@ -21,7 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">\n<link rel="manifest" href="city-rider.webmanifest">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="city-rider.webmanifest">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +41,7 @@
     <button class="burger" id="burger" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="#home">Home</a>
-      <a href="#games">Apps</a>
+      <a href="#games">Games &amp; Apps</a>
       <a href="#about">About Us</a>
       <a href="#features">Features</a>
       <a href="#contact">Contact</a>
@@ -56,7 +57,7 @@
       <h1>We Create Worlds. <span>You Play the Adventure.</span></h1>
       <p class="lead">NextPlay Studios builds original games you can jump into quickly, in your browser or on your Android phone.</p>
       <div class="actions">
-        <a class="btn primary" href="#games">Explore Apps</a>
+        <a class="btn primary" href="#games">Explore Games &amp; Apps</a>
         <a class="btn ghost" href="#about">About the studio</a>
       </div>
     </div>
@@ -64,41 +65,41 @@
 
   <section class="section app-store" id="games">
     <div class="wrap">
-      <div class="store-heading">
-        <div>
-          <p class="store-eyebrow">NEXTPLAY STUDIOS</p>
-          <h2>Our Apps</h2>
-          <p class="sub">Explore and install our apps.</p>
+      <div class="catalog-group">
+        <h2 class="catalog-title">GAMES</h2>
+        <div class="app-list">
+          <article class="app-row">
+            <img class="app-logo" src="icon-192.png" alt="City Rider game logo">
+            <div class="app-details">
+              <h3>City Rider</h3>
+              <p>Jaipur City • Racing Game</p>
+              <span class="app-developer">NextPlay Studios</span>
+            </div>
+            <div class="app-buttons">
+              <button class="app-install" id="installCityRiderBtn" type="button">Install</button>
+              <a class="app-play" href="CityRider.html">Open</a>
+            </div>
+          </article>
+        </div>
+        <p class="app-install-note" id="cityRiderInstallNote" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="catalog-group apps-group" id="apps">
+        <h2 class="catalog-title">APPS</h2>
+        <div class="app-list">
+          <article class="app-row">
+            <img class="app-logo" src="help-nearby-icon.svg" alt="Help Nearby app logo">
+            <div class="app-details">
+              <h3>Help Nearby</h3>
+              <p>Donate • Support • Community</p>
+              <span class="app-developer">NextPlay Studios</span>
+            </div>
+            <div class="app-buttons">
+              <a class="app-install" href="help-nearby/">Install</a>
+            </div>
+          </article>
         </div>
       </div>
-
-      <div class="app-list">
-        <article class="app-row">
-          <img class="app-logo" src="icon-192.png" alt="City Rider game logo">
-          <div class="app-details">
-            <h3>City Rider</h3>
-            <p>Jaipur City • Racing Game</p>
-            <span class="app-developer">NextPlay Studios</span>
-          </div>
-          <div class="app-buttons">
-            <button class="app-install" id="installCityRiderBtn" type="button">Install</button>
-            <a class="app-play" href="CityRider.html">Play</a>
-          </div>
-        </article>
-
-        <article class="app-row">
-          <img class="app-logo" src="help-nearby-icon.svg" alt="Help Nearby app logo">
-          <div class="app-details">
-            <h3>Help Nearby Hub</h3>
-            <p>Donate • Support • Community</p>
-            <span class="app-developer">NextPlay Studios</span>
-          </div>
-          <div class="app-buttons">
-            <a class="app-install" href="help-nearby/">Install</a>
-          </div>
-        </article>
-      </div>
-      <p class="app-install-note" id="cityRiderInstallNote" role="status" aria-live="polite"></p>
     </div>
   </section>
 
