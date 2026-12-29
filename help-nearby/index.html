@@ -253,8 +253,20 @@
 <script>
 const UPI_ID="yourname@upi", UPI_NAME="Help Nearby Hub";
 document.getElementById('upi-display').textContent=UPI_ID;
-const supabase=window.supabase.createClient("https://zjndidccbcdctxcfnptg.supabase.co","sb_publishable_VigWFyL8Wt63Cspj-GosBg_XtHrG-VG");
-if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+let supabase=null;
+try {
+  if(window.supabase && typeof window.supabase.createClient==='function'){
+    supabase=window.supabase.createClient("https://zjndidccbcdctxcfnptg.supabase.co","sb_publishable_VigWFyL8Wt63Cspj-GosBg_XtHrG-VG");
+  } else {
+    document.getElementById('auth-status').textContent='Login सेवा लोड नहीं हुई। इंटरनेट चालू करके Chrome में पेज Refresh करें।';
+    document.getElementById('auth-status').style.color='#b91c1c';
+  }
+} catch(initError) {
+  console.error('Supabase initialization failed:',initError);
+  document.getElementById('auth-status').textContent='Login सेवा शुरू नहीं हो पाई: '+(initError.message||'कृपया पेज Refresh करें।');
+  document.getElementById('auth-status').style.color='#b91c1c';
+}
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(err=>console.warn('Service worker:',err));
 let deferredPrompt;
 const installBanner=document.getElementById('install-banner');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBanner.style.display='flex';});
@@ -273,8 +285,9 @@ document.getElementById('btn-close-banner').onclick=()=>installBanner.style.disp
 let items=[],currentFilter='All',currentUser=null;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function authMsg(t,bad=false){const e=document.getElementById('auth-status');e.textContent=t;e.style.color=bad?'#b91c1c':'#15803d';}
-async function refreshAuth(){const {data:{user}}=await supabase.auth.getUser();currentUser=user;['login-btn','signup-btn'].forEach(id=>document.getElementById(id).style.display=user?'none':'');document.getElementById('logout-btn').style.display=user?'':'none';document.getElementById('my-donations-panel').style.display=user?'':'none';authMsg(user?'Login: '+user.email:'अभी Login नहीं है।');await loadItems();if(user)await loadMyDonations();}
+async function refreshAuth(){if(!supabase){authMsg('Login सेवा लोड नहीं हुई। Chrome में पेज Refresh करें।',true);return;}const {data:{user}}=await supabase.auth.getUser();currentUser=user;['login-btn','signup-btn'].forEach(id=>document.getElementById(id).style.display=user?'none':'');document.getElementById('logout-btn').style.display=user?'':'none';document.getElementById('my-donations-panel').style.display=user?'':'none';authMsg(user?'Login: '+user.email:'अभी Login नहीं है।');await loadItems();if(user)await loadMyDonations();}
 async function runAuth(mode){
+  if(!supabase){authMsg('Login सेवा लोड नहीं हुई। इंटरनेट जाँचकर Chrome में पेज Refresh करें।',true);return;}
   const email=document.getElementById('auth-email').value.trim();
   const password=document.getElementById('auth-password').value;
   const btn=document.getElementById(mode==='signup'?'signup-btn':'login-btn');
@@ -304,7 +317,7 @@ async function runAuth(mode){
 document.getElementById('login-btn').onclick=()=>runAuth('login');
 document.getElementById('signup-btn').onclick=()=>runAuth('signup');
 document.getElementById('logout-btn').onclick=async()=>{await supabase.auth.signOut();await refreshAuth();};
-supabase.auth.onAuthStateChange(()=>setTimeout(refreshAuth,0));
+if(supabase) supabase.auth.onAuthStateChange(()=>setTimeout(refreshAuth,0));
 async function loadItems(){const {data,error}=await supabase.rpc('hn_public_listings');if(error){document.getElementById('items-list').innerHTML='<div class="card">Database migration बाकी है। SQL migration लागू करने के बाद यह सूची खुलेगी।</div>';console.error(error);return;}items=data||[];updateStats();renderItems();}
 function updateStats(){document.getElementById('stat-avail').textContent=items.filter(x=>x.status==='available').length;document.getElementById('stat-helped').textContent=items.filter(x=>x.status==='completed').length;document.getElementById('stat-total').textContent=items.length;}
 function switchTab(tab,el){['receive','donate','money'].forEach(x=>document.getElementById(x+'-section').classList.toggle('hidden',x!==tab));document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));el.classList.add('active');if(tab==='receive')renderItems();}
@@ -320,7 +333,8 @@ async function completeItem(id){if(!confirm('क्या सामान वा
 function payUPI(amount){location.href='upi://pay?pa='+encodeURIComponent(UPI_ID)+'&pn='+encodeURIComponent(UPI_NAME)+'&am='+amount+'&cu=INR&tn=Help%20Nearby%20Donation';}
 function payCustomUPI(){const amt=Number(document.getElementById('custom-amt').value);if(!amt||amt<1)return alert('सही राशि डालें।');payUPI(amt);}
 function copyUPI(){navigator.clipboard.writeText(UPI_ID);alert('UPI ID कॉपी हो गया: '+UPI_ID);}
-refreshAuth();
+if(supabase) refreshAuth();
+window.addEventListener('error',e=>{console.error('Help Nearby page error:',e.error||e.message);authMsg('पेज में तकनीकी त्रुटि आई। Chrome में Refresh करें।',true);});
 </script>
 </body>
 </html>
