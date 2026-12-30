@@ -10,5 +10,5 @@
   "orientation":"portrait",
   "background_color":"#070b1a",
   "theme_color":"#070b1a",
-  "icons":[{"src":"./assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+  "icons":[{"src":"./assets/logo.jpg","sizes":"any","type":"image/jpeg","purpose":"any"}]
 }
