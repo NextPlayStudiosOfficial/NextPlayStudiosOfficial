@@ -56,13 +56,76 @@ const promo=[
 function render(items,id){document.getElementById(id).innerHTML=items.map(([n,d,p])=>'<article class="card"><div class="top"><div><div class="name">'+n+'</div><div class="desc">'+d+'</div></div><div class="price">'+p+'</div></div><a class="telegram" href="'+tg+'" target="_blank" rel="noopener">✈ Contact on Telegram</a></article>').join("")}
 render(docs,"docsList");render(promo,"promoList");
 function showTab(id,btn){document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));document.getElementById(id).classList.add("active");btn.classList.add("active")}
-let installPrompt=null;const installBtn=document.getElementById("installBtn"),note=document.getElementById("installNote");
-installBtn.disabled=true;note.textContent="Chrome का Install विकल्प तैयार हो रहा है…";
+let installPrompt=null;
+const installBtn=document.getElementById("installBtn");
+const note=document.getElementById("installNote");
 const isAppInstalled=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
-if(isAppInstalled()){installBtn.hidden=true;note.textContent="Online Digital Hub पहले से इंस्टॉल है।";}
-async function requestInstall(){if(!installPrompt){note.textContent="Chrome का Install विकल्प अभी उपलब्ध नहीं है। थोड़ी देर बाद Install दबाएँ।";return;}const promptEvent=installPrompt;installPrompt=null;try{await promptEvent.prompt();const choice=await promptEvent.userChoice;note.textContent=choice&&choice.outcome==="accepted"?"Online Digital Hub इंस्टॉल हो रहा है।":"इंस्टॉलेशन रद्द हुआ।";}catch(error){installPrompt=promptEvent;note.textContent="अब Install बटन दबाकर कोशिश करें।";}}
-window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPrompt=event;installBtn.disabled=false;note.textContent="Install दबाकर ऐप अपने मोबाइल में जोड़ें।";if(new URLSearchParams(window.location.search).get("install")==="1"){setTimeout(()=>requestInstall(),300);}});
-window.addEventListener("appinstalled",()=>{installPrompt=null;installBtn.hidden=true;note.textContent="Online Digital Hub इंस्टॉल हो गया है।"});
-installBtn.addEventListener("click",async()=>{if(isAppInstalled()){installBtn.hidden=true;note.textContent="Online Digital Hub पहले से इंस्टॉल है।";return;}await requestInstall();});
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));
+
+function showManualInstallHelp(){
+  if(isAppInstalled()){
+    installBtn.hidden=true;
+    note.textContent="Online Digital Hub पहले से इंस्टॉल है।";
+    return;
+  }
+  installBtn.disabled=false;
+  note.textContent="Install विकल्प नहीं आया? Chrome के ऊपर ⋮ 3 डॉट्स दबाएँ और ‘Install app’ या ‘Add to Home screen’ चुनें।";
+}
+
+if(isAppInstalled()){
+  installBtn.hidden=true;
+  note.textContent="Online Digital Hub पहले से इंस्टॉल है।";
+}else{
+  installBtn.disabled=false;
+  note.textContent="Chrome में Install विकल्प चेक किया जा रहा है…";
+  window.setTimeout(()=>{
+    if(!installPrompt && !isAppInstalled()) showManualInstallHelp();
+  },3000);
+}
+
+async function requestInstall(){
+  if(isAppInstalled()){
+    installBtn.hidden=true;
+    note.textContent="Online Digital Hub पहले से इंस्टॉल है।";
+    return;
+  }
+  if(!installPrompt){
+    showManualInstallHelp();
+    return;
+  }
+  const promptEvent=installPrompt;
+  installPrompt=null;
+  try{
+    await promptEvent.prompt();
+    const choice=await promptEvent.userChoice;
+    note.textContent=choice&&choice.outcome==="accepted"
+      ?"Online Digital Hub इंस्टॉल हो रहा है।"
+      :"इंस्टॉलेशन रद्द हुआ। चाहें तो Chrome के ⋮ मेन्यू से फिर कोशिश करें।";
+  }catch(error){
+    note.textContent="Chrome के ⋮ मेन्यू में जाकर ‘Install app’ या ‘Add to Home screen’ चुनें।";
+    console.warn("ODH install prompt unavailable:",error);
+  }
+}
+
+window.addEventListener("beforeinstallprompt",event=>{
+  event.preventDefault();
+  installPrompt=event;
+  installBtn.disabled=false;
+  note.textContent="Install दबाकर Online Digital Hub ऐप अपने मोबाइल में जोड़ें।";
+});
+
+window.addEventListener("appinstalled",()=>{
+  installPrompt=null;
+  installBtn.hidden=true;
+  note.textContent="Online Digital Hub इंस्टॉल हो गया है।";
+});
+
+installBtn.addEventListener("click",requestInstall);
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./sw.js")
+      .then(registration=>console.info("ODH service worker ready:",registration.scope))
+      .catch(error=>console.error("ODH service worker registration failed:",error));
+  });
+}
 </script></body></html>
