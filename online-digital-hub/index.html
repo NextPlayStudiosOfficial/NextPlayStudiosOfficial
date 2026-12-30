@@ -56,11 +56,13 @@ const promo=[
 function render(items,id){document.getElementById(id).innerHTML=items.map(([n,d,p])=>'<article class="card"><div class="top"><div><div class="name">'+n+'</div><div class="desc">'+d+'</div></div><div class="price">'+p+'</div></div><a class="telegram" href="'+tg+'" target="_blank" rel="noopener">✈ Contact on Telegram</a></article>').join("")}
 render(docs,"docsList");render(promo,"promoList");
 function showTab(id,btn){document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));document.getElementById(id).classList.add("active");btn.classList.add("active")}
-let installPrompt=null;const installBtn=document.getElementById("installBtn"),note=document.getElementById("installNote");installBtn.disabled=true;note.textContent="Chrome का Install विकल्प तैयार हो रहा है…";
+let installPrompt=null;const installBtn=document.getElementById("installBtn"),note=document.getElementById("installNote");
+installBtn.disabled=true;note.textContent="Chrome का Install विकल्प तैयार हो रहा है…";
 const isAppInstalled=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
 if(isAppInstalled()){installBtn.hidden=true;note.textContent="Online Digital Hub पहले से इंस्टॉल है।";}
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;installBtn.disabled=false;note.textContent="अब Install दबाते ही ऐप इंस्टॉल करने का विकल्प खुलेगा।";});
-window.addEventListener("appinstalled",()=>{installPrompt=null;installBtn.hidden=true;note.textContent="Online Digital Hub इंस्टॉल हो गया है।";});
+async function requestInstall(){if(!installPrompt){note.textContent="Chrome का Install विकल्प अभी उपलब्ध नहीं है। थोड़ी देर बाद Install दबाएँ।";return;}const promptEvent=installPrompt;installPrompt=null;try{await promptEvent.prompt();const choice=await promptEvent.userChoice;note.textContent=choice&&choice.outcome==="accepted"?"Online Digital Hub इंस्टॉल हो रहा है।":"इंस्टॉलेशन रद्द हुआ।";}catch(error){installPrompt=promptEvent;note.textContent="अब Install बटन दबाकर कोशिश करें।";}}
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();installPrompt=event;installBtn.disabled=false;note.textContent="Install दबाकर ऐप अपने मोबाइल में जोड़ें।";if(new URLSearchParams(window.location.search).get("install")==="1"){setTimeout(()=>requestInstall(),300);}});
+window.addEventListener("appinstalled",()=>{installPrompt=null;installBtn.hidden=true;note.textContent="Online Digital Hub इंस्टॉल हो गया है।"});
 installBtn.addEventListener("click",async()=>{if(isAppInstalled()){installBtn.hidden=true;note.textContent="Online Digital Hub पहले से इंस्टॉल है।";return;}await requestInstall();});
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));
 </script></body></html>
