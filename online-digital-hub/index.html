@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b1a"><meta name="description" content="Online Digital Hub by Rahul Verma">
+<title>Online Digital Hub - By Rahul Verma</title>
+<link rel="manifest" href="./manifest.json"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#070b1a;--card:#111936;--border:#1e2d5a;--blue:#00d2ff;--yellow:#ffd600;--muted:#a8b3cf}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Segoe UI,Roboto,Arial,sans-serif}
+body{background:var(--bg);color:white;min-height:100vh;padding:0 0 40px}
+main,.app{width:100%;max-width:520px;margin:auto;padding:16px}
+header{text-align:center;padding:20px 10px 16px;margin-bottom:18px;border-radius:20px;background:linear-gradient(#00d2ff20,transparent)}
+.logo{width:120px;height:120px;object-fit:cover;border-radius:50%;border:3px solid var(--blue);box-shadow:0 0 20px #00d2ff70;margin-bottom:12px}
+.brand{font-size:1.45rem;font-weight:800}.brand span{color:var(--yellow)}.sub{font-size:.85rem;color:var(--muted);margin-top:4px}
+.install{display:block;margin:0 auto 18px;padding:12px 20px;border:0;border-radius:12px;background:linear-gradient(90deg,#ffd600,#ff9f00);font-weight:800;font-size:.95rem;color:#101522}
+.note{text-align:center;color:var(--muted);font-size:.76rem;margin:-8px 0 18px}
+.tabs{display:grid;gap:10px;margin-bottom:22px}.tab{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid var(--border);background:var(--card);color:white;font-size:1rem;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left}
+.tab.active{background:linear-gradient(90deg,#0b2447,#19376d);border-color:var(--yellow);color:var(--yellow)}
+.badge{font-size:.78rem;background:#ffffff1a;padding:4px 10px;border-radius:20px;color:white;white-space:nowrap}
+section{display:none}section.active{display:block}.heading{font-size:1.05rem;color:var(--blue);font-weight:700;border-left:3px solid var(--yellow);padding-left:10px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:15px;margin-bottom:12px;display:grid;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.name{font-size:.98rem;font-weight:700;line-height:1.35}.desc{font-size:.82rem;color:var(--muted);margin-top:3px}
+.price{font-size:1rem;font-weight:800;color:var(--yellow);white-space:nowrap;background:#ffd6001f;padding:4px 10px;border-radius:10px}
+.telegram{display:block;text-align:center;text-decoration:none;background:#0088cc;color:white;padding:11px;border-radius:10px;font-weight:700;font-size:.9rem}
+footer{text-align:center;margin-top:24px;font-size:.8rem;color:var(--muted)}footer a{color:var(--blue);text-decoration:none}
+@media(max-width:360px){.top{flex-wrap:wrap}.tab{font-size:.92rem}}
+</style></head><body><div class="app">
+<header><img class="logo" src="./assets/icon.svg" alt="Online Digital Hub logo"><div class="brand">Online <span>Digital Hub</span></div><div class="sub">By Rahul Verma • Fast &amp; Trusted Digital Services</div></header>
+<button class="install" id="installBtn">📲 Install Online Digital Hub</button><p class="note" id="installNote">इस वेबसाइट को मोबाइल में ऐप की तरह इंस्टॉल कर सकते हैं।</p>
+<nav class="tabs"><button class="tab active" onclick="showTab('docs',this)"><span>📄 1. Document Work</span><span class="badge">11 Services</span></button><button class="tab" onclick="showTab('promo',this)"><span>🚀 2. Promotion &amp; Website Making</span><span class="badge">7 Services</span></button><button class="tab" onclick="showTab('sponsor',this)"><span>🤝 3. Sponsorship</span><span class="badge">DM Now</span></button></nav>
+<main><section id="docs" class="active"><div class="heading">Document Work Services</div><div id="docsList"></div></section><section id="promo"><div class="heading">Promotion &amp; Website Making</div><div id="promoList"></div></section><section id="sponsor"><div class="heading">Brand Sponsorship</div><article class="card"><div class="top"><div><div class="name">Sponsorship &amp; Collaboration</div><div class="desc">यूट्यूब, फेसबुक और डिजिटल प्रमोशन के लिए सीधे संपर्क करें।</div></div><div class="price">DM</div></div><p class="desc">According to brand discussion — कृपया अपनी ब्रांड डिटेल्स के साथ Telegram पर मैसेज करें।</p><a class="telegram" href="https://t.me/RahulV9024" target="_blank" rel="noopener">✈ DM on Telegram (@RahulV9024)</a></article></section></main>
+<footer>© 2026 Online Digital Hub • Contact: <a href="https://t.me/RahulV9024" target="_blank" rel="noopener">@RahulV9024</a></footer></div>
+<script>
+const tg="https://t.me/RahulV9024";
+const docs=[
+["Jan Aadhaar Card e-KYC","जन आधार कार्ड ई-केवाईसी","₹49"],
+["Aadhaar Address Update","आधार एड्रेस अपडेट","₹106"],
+["PAN Card","नया पैन कार्ड / अपडेट","₹199"],
+["College Form","कॉलेज फॉर्म आवेदन","Govt Fee + ₹99"],
+["Govt Job Form (With OTR)","गवर्नमेंट जॉब फॉर्म ओटीआर के साथ","₹649"],
+["Govt Job Form (Without OTR)","गवर्नमेंट जॉब फॉर्म बिना ओटीआर","₹149"],
+["Scholarship Form","स्कॉलरशिप फॉर्म आवेदन","₹199"],
+["Ayushman Yojana","आयुष्मान योजना कार्ड","₹999"],
+["Ration Card","राशन कार्ड सेवाएं","₹1499"],
+["Gas Cylinder Subsidy Start","गैस सिलेंडर सब्सिडी शुरू करना","₹149"],
+["Any Document Guide","किसी भी डॉक्यूमेंट की पूरी जानकारी व गाइड","₹49"]];
+const promo=[
+["AI Promotion Video","दुकान या बिजनेस के लिए एआई प्रमोशन","₹499"],
+["Promotion Video (Without AI)","कस्टम एडिटेड प्रमोशन वीडियो","₹999"],
+["Website Design","स्टैंडर्ड बिजनेस वेबसाइट डिजाइन","₹1499"],
+["Alternative / Premium Website Design","बहुत अच्छी वेबसाइट, कई लोगो और एडवांस्ड फीचर्स के साथ","₹1999"],
+["Google Maps Shop Registration","अपनी दुकान को Google Maps पर रजिस्टर करवाएं","₹499"],
+["Poster Making (AI)","एआई से बना आकर्षक पोस्टर","₹99"],
+["Poster Making (Without AI)","कस्टम मैनुअल पोस्टर डिजाइन","₹199"]];
+function render(items,id){document.getElementById(id).innerHTML=items.map(([n,d,p])=>'<article class="card"><div class="top"><div><div class="name">'+n+'</div><div class="desc">'+d+'</div></div><div class="price">'+p+'</div></div><a class="telegram" href="'+tg+'" target="_blank" rel="noopener">✈ Contact on Telegram</a></article>').join("")}
+render(docs,"docsList");render(promo,"promoList");
+function showTab(id,btn){document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));document.getElementById(id).classList.add("active");btn.classList.add("active")}
+let installPrompt=null;const installBtn=document.getElementById("installBtn"),note=document.getElementById("installNote");
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;note.textContent="Install दबाकर ऐप अपने मोबाइल में जोड़ें।"});
+window.addEventListener("appinstalled",()=>{installPrompt=null;installBtn.hidden=true;note.textContent="Online Digital Hub इंस्टॉल हो गया है।"});
+installBtn.addEventListener("click",async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else note.textContent="Chrome में ⋮ मेन्यू खोलें और Install app या Add to Home screen चुनें।"});
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));
+</script></body></html>
