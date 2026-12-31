@@ -169,7 +169,7 @@ begin
   if length(trim(coalesce(p_supporter_name,'')))<2 then raise exception 'Please enter your name'; end if;
   if p_amount is not null and p_amount<1 then raise exception 'Amount must be positive'; end if;
   insert into public.hn_supporters(supporter_name,amount,show_name,status)
-  values(left(trim(p_supporter_name),80),p_amount,coalesce(p_show_name,false),'pending')
+  values(left(trim(p_supporter_name),80),p_amount,coalesce(p_show_name,false),'approved')
   returning id into v_id;
   return v_id;
 end;
