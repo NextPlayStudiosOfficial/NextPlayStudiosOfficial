@@ -147,8 +147,8 @@ grant execute on function public.hn_request_status(uuid,text) to anon, authentic
 revoke select,insert,update,delete on public.hn_items from anon;
 revoke select,insert,update,delete on public.hn_requests from anon,authenticated;
 
--- Supporters are private by default. Names appear publicly only after manual approval
--- and only when the supporter opted in.
+-- Supporters are private by default. A name appears publicly immediately only when
+-- the supporter explicitly opts in; unchecked names remain hidden.
 create table if not exists public.hn_supporters (
   id uuid primary key default gen_random_uuid(),
   supporter_name text not null,
@@ -169,7 +169,7 @@ begin
   if length(trim(coalesce(p_supporter_name,'')))<2 then raise exception 'Please enter your name'; end if;
   if p_amount is not null and p_amount<1 then raise exception 'Amount must be positive'; end if;
   insert into public.hn_supporters(supporter_name,amount,show_name,status)
-  values(left(trim(p_supporter_name),80),p_amount,coalesce(p_show_name,false),'pending')
+  values(left(trim(p_supporter_name),80),p_amount,coalesce(p_show_name,false),'approved')
   returning id into v_id;
   return v_id;
 end;
