@@ -235,7 +235,52 @@
   <div class="modal-backdrop" id="request-modal" role="dialog" aria-modal="true" aria-labelledby="request-title"><div class="modal-card"><h3 id="request-title">मुझे यह सामान चाहिए</h3><p id="request-item-title" style="font-size:13px;color:#475569;margin-bottom:12px"></p><form id="request-form"><div class="form-group"><label>आपका नाम</label><input id="requester-name" maxlength="80" required /></div><div class="form-group"><label>छोटा मैसेज</label><textarea id="requester-message" rows="3" maxlength="300" placeholder="आपको यह सामान क्यों चाहिए?"></textarea></div><div class="modal-actions"><button type="button" class="btn btn-share" id="request-cancel">रद्द करें</button><button type="submit" class="btn btn-green">Request भेजें</button></div></form><p id="request-status" style="font-size:12px;margin-top:10px;color:#64748b"></p></div></div>
 <div class="modal-backdrop" id="donor-modal" role="dialog" aria-modal="true" aria-labelledby="donor-title"><div class="modal-card"><h3 id="donor-title">Donor PIN से Requests देखें</h3><p id="donor-item-title" style="font-size:13px;color:#475569;margin-bottom:12px"></p><form id="donor-pin-form"><div class="form-group"><label>आपका 4-अंकों का PIN</label><input id="donor-panel-pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required /></div><div class="modal-actions"><button type="button" class="btn btn-share" id="donor-cancel">बंद करें</button><button type="submit" class="btn btn-green">Requests देखें</button></div></form><div id="donor-requests-list"></div></div></div><div class="modal-backdrop" id="chat-modal" role="dialog" aria-modal="true"><div class="modal-card"><h3 id="chat-title">Private Chat</h3><div id="chat-window" class="chat-window"></div><textarea id="chat-text" rows="2" maxlength="2000" placeholder="अपना मैसेज लिखें…" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px"></textarea><div class="chat-tools" style="margin-top:8px"><input id="chat-photo" type="file" accept="image/*" /><button type="button" class="btn btn-dark" id="chat-voice">🎙️ Voice रिकॉर्ड करें</button><button type="button" class="btn btn-green" id="chat-send">भेजें</button><button type="button" class="btn btn-share" id="chat-close">बंद करें</button></div><p id="chat-hint" style="font-size:11px;color:#64748b;margin-top:6px">फोटो और Voice note निजी चैट में ही दिखाई देंगे।</p></div></div><div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <!-- TAB 3: Support / Contribution --><div id="money-section" class="hidden"><div class="panel" style="text-align:center;"><h3 style="color:#15803d;margin-bottom:8px;">Ek Chhota Sa Sahyog</h3><p style="font-size:13px;color:#475569;margin-bottom:12px;">Aapka ek chhota sa sahyog kisi ke chehre par muskaan la sakta hai.</p><button class="btn btn-green" style="width:100%;font-size:15px;padding:12px;" onclick="document.getElementById('upi-card').scrollIntoView({behavior:'smooth',block:'center'})">Apna Yogdan Dein</button><div class="support-card" id="upi-card"><div style="font-size:13px;font-weight:700;color:#166534;">NextPlay Studios UPI</div><div class="upi-id" id="upi-display">nextplaystudios@ybl</div><div class="support-actions"><button class="btn btn-dark" type="button" onclick="copyUPI()">Copy UPI ID</button><a class="btn btn-green" style="display:inline-flex;align-items:center;justify-content:center;" href="upi://pay?pa=nextplaystudios@ybl&amp;pn=NextPlay%20Studios&amp;cu=INR">Pay via UPI App</a></div></div><div class="support-list" style="text-align:left;"><h3 style="font-size:16px;color:#15803d;margin-bottom:10px;">Hamare Sahyogi (Supporters)</h3><div id="supporters-list"><p style="font-size:12px;color:#64748b;">सहयोगियों की सूची लोड हो रही है…</p></div></div><div class="support-card" style="text-align:left;background:#fff;border-color:#e2e8f0;"><h3 style="font-size:15px;color:#15803d;margin-bottom:10px;">अपना नाम साझा करें (वैकल्पिक)</h3><form id="supporter-form"><div class="form-group"><label>आपका नाम</label><input id="supporter-name" maxlength="80" required /></div><div class="form-group"><label>राशि (वैकल्पिक)</label><input id="supporter-amount" type="number" min="1" step="1" placeholder="₹" /></div><label style="display:flex;align-items:center;gap:8px;font-size:12px;margin:8px 0 12px;"><input id="supporter-public" type="checkbox" style="width:auto;" /> मैं चाहता/चाहती हूँ कि मेरा नाम सहयोगियों की सूची में दिखे (वैकल्पिक)</label><button class="btn btn-green" type="submit" style="width:100%;padding:11px;">Submit</button></form></div></div></div>
+    <!-- TAB 3: Support / Contribution -->
+    <div id="money-section" class="hidden">
+      <div class="panel" style="text-align:center;">
+        <h3 style="color:#15803d;margin-bottom:8px;">Ek Chhota Sa Sahyog</h3>
+        <p style="font-size:13px;color:#475569;margin-bottom:14px;">Aapka ek chhota sa sahyog kisi ke chehre par muskaan la sakta hai.</p>
+
+        <div class="support-card" style="text-align:left;background:#fff;border-color:#e2e8f0;margin-top:0;">
+          <h3 style="font-size:15px;color:#15803d;margin-bottom:10px;">सहयोग की जानकारी भरें</h3>
+          <form id="supporter-form">
+            <div class="form-group">
+              <label for="supporter-name">आपका नाम</label>
+              <input id="supporter-name" maxlength="80" placeholder="अपना नाम लिखें" required />
+            </div>
+            <div class="form-group">
+              <label for="supporter-amount">सहयोग राशि (₹)</label>
+              <input id="supporter-amount" type="number" min="1" max="1000000" step="1" placeholder="जैसे 50 (वैकल्पिक)" />
+            </div>
+            <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;margin:8px 0 12px;">
+              <input id="supporter-public" type="checkbox" style="width:auto;margin-top:2px;" />
+              मैं चाहता/चाहती हूँ कि भुगतान की पुष्टि के बाद मेरा नाम सहयोगियों की सूची में दिखे।
+            </label>
+            <button class="btn btn-green" type="submit" style="width:100%;padding:11px;">आगे बढ़ें और भुगतान करें</button>
+          </form>
+          <p style="font-size:11px;color:#64748b;margin-top:9px;line-height:1.5;">आपकी जानकारी पहले Pending में सुरक्षित होगी। भुगतान की पुष्टि होने से पहले आपका नाम सार्वजनिक सूची में नहीं आएगा।</p>
+        </div>
+
+        <div class="support-card hidden" id="supporter-payment-card" style="text-align:left;">
+          <h3 style="font-size:15px;color:#15803d;margin-bottom:8px;">अब UPI से भुगतान करें</h3>
+          <p style="font-size:12px;color:#475569;line-height:1.5;">आपकी एंट्री Pending है। नीचे दिए गए बटन से UPI ऐप खोलें और भुगतान पूरा करें।</p>
+          <div style="font-size:12px;color:#475569;margin-top:10px;">आपका Reference ID</div>
+          <div id="supporter-reference" style="font-size:17px;font-weight:800;letter-spacing:1px;color:#14532d;margin:4px 0 10px;"></div>
+          <div style="font-size:12px;font-weight:700;color:#166534;">NextPlay Studios UPI</div>
+          <div class="upi-id" id="upi-display">nextplaystudios@ybl</div>
+          <div class="support-actions">
+            <button class="btn btn-dark" type="button" onclick="copyUPI()">UPI ID कॉपी करें</button>
+            <a class="btn btn-green" id="upi-pay-link" style="display:inline-flex;align-items:center;justify-content:center;" href="upi://pay?pa=nextplaystudios%40ybl&amp;pn=NextPlay%20Studios&amp;cu=INR">UPI ऐप खोलें</a>
+          </div>
+          <p style="font-size:11px;color:#64748b;margin-top:10px;line-height:1.5;">भुगतान करते समय UPI ऐप में Reference ID नोट में अपने-आप जुड़ सकती है। भुगतान पूरा होने के बाद Reference ID संभालकर रखें। पैसा प्राप्त होने की पुष्टि के बाद ही सहयोगी सूची अपडेट होगी।</p>
+        </div>
+
+        <div class="support-list" style="text-align:left;">
+          <h3 style="font-size:16px;color:#15803d;margin-bottom:10px;">Hamare Sahyogi (Supporters)</h3>
+          <div id="supporters-list"><p style="font-size:12px;color:#64748b;">सहयोगियों की सूची लोड हो रही है…</p></div>
+        </div>
+      </div>
+    </div>
   </div>
 
 <script>
@@ -347,7 +392,40 @@ document.getElementById('donate-form').onsubmit=async e=>{
 function showToast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200);}
 function copyUPI(){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(UPI_ID).then(()=>showToast('UPI ID कॉपी हो गई')).catch(()=>showToast('UPI ID: '+UPI_ID));else showToast('UPI ID: '+UPI_ID);}
 async function loadSupporters(){const box=document.getElementById('supporters-list');const {data,error}=await supabase.rpc('hn_public_supporters');if(error){box.textContent='Supporters list अभी उपलब्ध नहीं है।';console.warn(error);return;}box.innerHTML=(data||[]).length?(data||[]).map(s=>'<div class="supporter-row"><span>'+esc(s.supporter_name)+'</span><strong>'+(s.amount?'₹'+esc(s.amount):'')+'</strong></div>').join(''):'<p style="font-size:12px;color:#64748b;">अभी कोई सार्वजनिक नाम नहीं है।</p>';}
-document.getElementById('supporter-form').onsubmit=async e=>{e.preventDefault();const name=document.getElementById('supporter-name').value.trim(),amount=document.getElementById('supporter-amount').value,show=document.getElementById('supporter-public').checked;const btn=e.submitter;btn.disabled=true;try{const {error}=await supabase.rpc('hn_add_supporter',{p_supporter_name:name,p_amount:amount?Number(amount):null,p_show_name:show});if(error)throw error;e.target.reset();showToast(show?'योगदान दर्ज हुआ। आपका नाम सहयोगियों की सूची में दिखेगा।':'योगदान दर्ज हुआ। आपका नाम सार्वजनिक सूची में नहीं दिखेगा।');await loadSupporters();}catch(err){alert('जानकारी सेव नहीं हुई: '+(err.message||err));}finally{btn.disabled=false;}};
+document.getElementById('supporter-form').onsubmit=async e=>{
+ e.preventDefault();
+ const name=document.getElementById('supporter-name').value.trim();
+ const amountText=document.getElementById('supporter-amount').value.trim();
+ const amount=amountText?Number(amountText):null;
+ const show=document.getElementById('supporter-public').checked;
+ const btn=e.submitter;
+ if(!name||name.length<2){alert('कृपया अपना सही नाम लिखें।');return;}
+ if(amount!==null&&(!Number.isFinite(amount)||amount<1||amount>1000000)){alert('कृपया ₹1 से ₹10,00,000 के बीच सही राशि लिखें।');return;}
+ btn.disabled=true;
+ try{
+   const {data,error}=await supabase.rpc('hn_add_supporter',{
+     p_supporter_name:name,
+     p_amount:amount,
+     p_show_name:show
+   });
+   if(error)throw error;
+   if(!data)throw new Error('Reference ID नहीं बन पाई। कृपया दोबारा कोशिश करें।');
+   const reference=String(data);
+   const shortReference=reference.slice(0,8).toUpperCase();
+   document.getElementById('supporter-reference').textContent=shortReference;
+   const upiParams=new URLSearchParams({pa:UPI_ID,pn:UPI_NAME,cu:'INR',tn:'Help Nearby '+shortReference});
+   if(amount!==null)upiParams.set('am',String(amount));
+   document.getElementById('upi-pay-link').href='upi://pay?'+upiParams.toString();
+   document.getElementById('supporter-payment-card').classList.remove('hidden');
+   document.getElementById('supporter-payment-card').scrollIntoView({behavior:'smooth',block:'center'});
+   e.target.reset();
+   showToast('जानकारी Pending में सेव हुई है। अब UPI से भुगतान करें।');
+ }catch(err){
+   alert('जानकारी सेव नहीं हुई: '+(err.message||err));
+ }finally{
+   btn.disabled=false;
+ }
+};
 loadItems();
 loadSupporters();
 window.switchTab=switchTab;
