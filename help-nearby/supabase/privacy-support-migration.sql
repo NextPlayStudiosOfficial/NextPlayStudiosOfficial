@@ -147,8 +147,8 @@ grant execute on function public.hn_request_status(uuid,text) to anon, authentic
 revoke select,insert,update,delete on public.hn_items from anon;
 revoke select,insert,update,delete on public.hn_requests from anon,authenticated;
 
--- Supporters are private by default. Names appear publicly only after manual approval
--- and only when the supporter opted in.
+-- Supporters are private by default. A name appears publicly immediately only when
+-- the supporter explicitly opts in; unchecked names remain hidden.
 create table if not exists public.hn_supporters (
   id uuid primary key default gen_random_uuid(),
   supporter_name text not null,
