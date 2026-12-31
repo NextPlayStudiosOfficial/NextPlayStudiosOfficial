@@ -7,6 +7,8 @@ alter table public.hn_items alter column phone drop not null;
 alter table public.hn_requests alter column requester_phone drop not null;
 alter table public.hn_items add column if not exists image_data text;
 alter table public.hn_requests add column if not exists requester_token_hash text;
+-- The old status RPC exposed donor phone details; remove it entirely.
+drop function if exists public.hn_request_status(uuid,text);
 
 -- Normalize request states to the workflow used by the app.
 do $$
@@ -20,6 +22,7 @@ begin
     execute format('alter table public.hn_requests drop constraint %I', c.conname);
   end loop;
 end $$;
+update public.hn_requests set status='accepted' where status='approved';
 alter table public.hn_requests add constraint hn_requests_status_check
   check (status in ('pending','accepted','rejected'));
 
