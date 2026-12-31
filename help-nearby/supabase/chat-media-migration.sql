@@ -92,7 +92,7 @@ begin
     contact_pref,status,donor_pin_hash,image_data
   ) values (
     null,left(trim(p_category),80),left(trim(p_title),120),left(trim(p_description),1000),
-    left(trim(p_donor_name),80),left(trim(p_location),120),null,'chat','available',
+    left(trim(p_donor_name),80),left(trim(p_location),120),null,'both','available',
     extensions.crypt(p_pin,extensions.gen_salt('bf')),p_image_data
   ) returning id into v_id;
   return v_id;
