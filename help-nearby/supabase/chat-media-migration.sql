@@ -239,3 +239,22 @@ revoke all on function public.hn_send_chat_message(uuid,text,text,text,text,text
 grant execute on function public.hn_send_chat_message(uuid,text,text,text,text,text) to anon,authenticated;
 
 -- Supporter opt-in behavior is already implemented by hn_add_supporter + hn_public_supporters.
+
+create or replace function public.hn_donor_chat(p_item_id uuid,p_request_id uuid,p_pin text)
+returns uuid
+language plpgsql security definer set search_path=''
+as $$
+declare v_chat uuid;
+begin
+  if not public.hn_check_donor_pin(p_item_id,p_pin) then
+    raise exception 'Incorrect PIN or temporarily locked';
+  end if;
+  select c.id into v_chat from public.hn_chats c
+    join public.hn_requests r on r.id=c.request_id
+    where c.item_id=p_item_id and c.request_id=p_request_id and r.status='accepted';
+  if v_chat is null then raise exception 'Chat is not available yet'; end if;
+  return v_chat;
+end;
+$$;
+revoke all on function public.hn_donor_chat(uuid,uuid,text) from public;
+grant execute on function public.hn_donor_chat(uuid,uuid,text) to anon,authenticated;
